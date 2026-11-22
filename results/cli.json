@@ -1,10 +1,49 @@
 {
   "command": "npm run test:cli",
-  "timestamp": "2026-11-22T01:19:00.900Z",
+  "timestamp": "2026-11-22T01:48:17.475Z",
   "passed": 7,
   "total": 7,
-  "answerMatches": 14,
-  "answerTotal": 14,
+  "legacyAnswerMatches": 14,
+  "legacyAnswerTotal": 14,
+  "quality": [
+    {
+      "name": "entry",
+      "questions": 5,
+      "internalTerms": 0,
+      "trivialQuestions": 0,
+      "maxPerKind": 2
+    },
+    {
+      "name": "top_level",
+      "questions": 3,
+      "internalTerms": 0,
+      "trivialQuestions": 0,
+      "maxPerKind": 2
+    },
+    {
+      "name": "input",
+      "questions": 0,
+      "internalTerms": 0,
+      "trivialQuestions": 0,
+      "maxPerKind": 0
+    },
+    {
+      "name": "requests",
+      "questions": 0,
+      "internalTerms": 0,
+      "trivialQuestions": 0,
+      "maxPerKind": 0
+    },
+    {
+      "name": "syntax",
+      "questions": 0,
+      "internalTerms": 0,
+      "trivialQuestions": 0,
+      "maxPerKind": 0
+    }
+  ],
+  "answerMatches": 8,
+  "answerTotal": 8,
   "results": [
     {
       "name": "entry",
@@ -12,7 +51,7 @@
       "exitCode": 0,
       "status": "ok",
       "questions": 5,
-      "seconds": 2.615504183,
+      "seconds": 2.894866339,
       "passed": true
     },
     {
@@ -20,8 +59,8 @@
       "command": "node cli.mjs quiz results/cli-top_level.py --json",
       "exitCode": 0,
       "status": "ok",
-      "questions": 5,
-      "seconds": 2.963818647,
+      "questions": 3,
+      "seconds": 2.8454753069999996,
       "passed": true
     },
     {
@@ -30,8 +69,8 @@
       "exitCode": 2,
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
-      "questions": 2,
-      "seconds": 2.6983131489999996,
+      "questions": 0,
+      "seconds": 2.7731882690000003,
       "passed": true
     },
     {
@@ -40,8 +79,8 @@
       "exitCode": 2,
       "status": "import_error",
       "message": "Library unavailable: requests.",
-      "questions": 2,
-      "seconds": 2.7941786950000007,
+      "questions": 0,
+      "seconds": 2.7962529620000005,
       "passed": true
     },
     {
@@ -51,7 +90,7 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "questions": 0,
-      "seconds": 2.4950819100000006,
+      "seconds": 2.7072640490000013,
       "passed": true
     },
     {
@@ -61,7 +100,7 @@
       "status": "error",
       "message": "Execution stopped: worker deadline reached.",
       "questions": 0,
-      "seconds": 2.25265251,
+      "seconds": 2.4346861249999985,
       "passed": true
     },
     {
@@ -71,7 +110,7 @@
       "status": "error",
       "message": "--args must be a JSON array.",
       "questions": 0,
-      "seconds": 0.031219246999999086,
+      "seconds": 0.03429379300000073,
       "passed": true
     }
   ]

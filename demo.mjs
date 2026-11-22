@@ -10,14 +10,14 @@ async function run(payload = { source: $('source').value, entry: $('entry').valu
   try {
     current = await client.run(payload);
     const elapsedMs = performance.now() - started;
-    $('status').textContent = `${current.quiz.questions.length} questions; ${elapsedMs.toFixed(1)} ms; ${current.record.status}`;
+    $('status').textContent = `${current.quiz.questions.length} questions; ${elapsedMs.toFixed(1)} ms; ${current.record.status}${current.quiz.reason ? `; ${current.quiz.reason}` : ''}`;
     $('questions').replaceChildren();
     for (const q of current.quiz.questions) {
       const fieldset = document.createElement('fieldset');
       const legend = document.createElement('legend');
       legend.textContent = q.prompt;
       fieldset.append(legend);
-      q.options.forEach((option, i) => {
+      q.choices.forEach((option, i) => {
         const label = document.createElement('label');
         const input = document.createElement('input');
         input.type = 'radio'; input.name = q.id; input.value = String(i);

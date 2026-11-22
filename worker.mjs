@@ -23,7 +23,7 @@ self.onmessage = async ({ data }) => {
     } else if (data.type === 'run') {
       if (!recorder) throw new Error('Worker is not ready.');
       const record = recorder.record(data.payload);
-      const quiz = generateQuiz(record, { seed: data.seed ?? 197 });
+      const quiz = generateQuiz(record, { seed: data.seed ?? 197, source: data.payload.source });
       self.postMessage({ type: 'result', id: data.id, record, quiz });
     } else {
       throw new Error('Unknown worker message.');

@@ -32,13 +32,13 @@ Optional CLI flags: `--seed 197`, `--index-url <asset-directory>`, `--max-steps 
 | File | Responsibility |
 | --- | --- |
 | `recorder.py` | `sys.settrace`, snapshots, call identity, limits, short English error messages |
-| `quiz.mjs` | Pure ES module: `generateQuiz(record, {seed, count})` and `gradeQuiz(quiz, answers, record)` |
+| `quiz.mjs` | Pure ES module: `generateQuiz(record, {source, seed, count})` and `gradeQuiz(quiz, answers, record)` |
 | `runtime.mjs` | Shared Pyodide initialization and JSON bridge |
 | `worker.mjs` | Browser module-worker `init` / `run` protocol |
 | `client.mjs` | Promise API, stop/restart, startup timeout, main-thread execution deadline |
 | `node-runner.mjs`, `cli.mjs` | Same recorder and generator in a terminable Node worker thread |
 | `index.html`, `demo.mjs`, `server.mjs` | Minimal local smoke page and static server |
-| `fixtures/`, `tests/` | 18 example functions, edge cases, independent CPython answer oracle, CLI and browser tests |
+| `fixtures/`, `tests/` | 18 original example functions, edge cases, 8 selection regressions, independent CPython answer oracle, CLI and browser tests |
 
 ```js
 import { QuizWorkerClient } from './client.mjs';
@@ -82,65 +82,82 @@ The step cap is clamped to 100,000. The default cooperative time limit is 3,000 
 
 ## Questions, answers, and replay
 
-Implemented types are line-event count, function-call-event count, exception-event count, returned value, local value before a line, list contents, and value after a completed loop iteration returns to the header. Loop iteration counts are cumulative within that function call. Break/return exits and same-line loop bodies are excluded from loop-end questions. There is no dedicated branch-choice question generator; branch/loop example programs still produce other supported question types.
+The recorder and `gradeQuiz` keep their existing responsibilities. `generateQuiz(record, {source, seed: 197, count: 5})` now requires the original source text to quote code in learner-facing prompts; workers supply it automatically. Missing source returns no questions and an explanatory `reason`. Source is used for labels and conservative exclusions, never executed or used to calculate an answer. The raw record schema and snapshots are unchanged.
 
-Value distractors come from actual nearby observations of the same variable or function with the same type. Count distractors use `n-1`, `n+1`, and `n+2`. When three distinct distractors cannot be supported, that candidate is omitted. Questions are selected with a seeded PRNG, prefer different types, and never pad the result with duplicates. An identical record and seed produce an identical quiz. Arbitrary Python involving randomness, clocks, or environment differences is not made deterministic by the quiz seed.
+The available types are accumulator/state at the end of a loop pass (`loop_end`), mutated list contents (`list_value`), branch-body execution count (`branch_count`), returned value (`return_value`), observed branch selection (`branch_choice`), and value after a loop (`after_loop`). Lines are quoted as code, with an optional line number; passes use “the 3rd pass through the loop `for i, x in enumerate(xs)`”. Internal identifiers remain only in machine-readable targets and evidence. Repeated function executions are described by their recorded starting values; indistinguishable executions are omitted.
 
-Every question provides `answer`, four distinct `options`, `correctIndex`, a machine-readable `target`, `evidence.steps`, `evidence.lines`, and inclusive `replay.start` / `replay.end`. Count evidence contains all counted events. Its short replay range surrounds the final evidence event, rather than pretending that one window proves the whole count. Value questions anchor their range at the observed state. Counts on a truncated trace explicitly concern the recorded run; `partialTrace` flags the incomplete execution.
+Exclusion and selection rules:
 
-Five questions are returned when there are enough supported facts. Otherwise the API returns the available questions plus an English `reason`. In the recorded tests, a one-line assignment produced 1 question, a three-line program without loops produced 3, and a syntax error produced 0 with a reason. `gradeQuiz` returns correct/total counts and the relevant saved replay steps for each incorrect answer. Replay is inspection of recorded state, not re-execution of Python side effects.
+- Never ask about a once-executed line, a function-call count, an unchanged variable, a literal return, or a loop element/index (including tuple-unpacked targets and direct aliases). State candidates must change within the same execution of a function; loop-end candidates must change during that pass. Returning an unchanged input is also excluded.
+- Prefer a changing accumulator or list on a central completed pass, with a value distinct from other passes. Then consider returns, observed branches, list mutation, branch counts, and values after loops. Seeded randomness breaks ranking ties and orders choices.
+- Select one candidate per available type first, then at most a second per type. Never pad to five. `reason` explains reductions; `selection` reports the candidate count, insufficient-choice rejections, and ambiguous-execution rejections.
+- Every question has exactly four distinct choices. Value distractors are recorded earlier/later states of the same variable in the same execution, or nearby returns from the same function. Count distractors are the actual count minus/plus one and other observed line counts. `distractors` includes the observation or offset supporting each wrong choice.
+- A branch-choice question needs four distinct branch arms actually observed in that execution. Binary branches cannot supply four such answers, so use a branch count or another type instead. Do not invent “both”/“neither” outcomes.
+- A pass is complete only when an observed body returns to the loop's control line. Break/return exits and same-line or multiline loop declarations do not generate loop-end questions. Nested loops currently supply state questions for the outer loop only. These conservative omissions reduce questions rather than guess at execution structure.
+
+Every question provides `prompt`, `answer`, four `choices`, `correctIndex`, `target`, `evidence.steps`, `evidence.lines`, and inclusive `replay.start` / `replay.end`. `options` remains an alias of `choices` for existing consumers. The CLI JSON includes the full quiz. Count evidence lists every counted occurrence; its short replay shows the last occurrence. Loop questions replay the relevant pass. The browser displays a reduction reason when fewer than five questions qualify. Replay reads the saved record; it never reruns side effects.
+
+### running_total: before and after
+
+The exact input is `fixtures/running_total.py`:
+
+```python
+def running_total(xs):
+    total = 0
+    for i, x in enumerate(xs):
+        if x % 2 == 0:
+            total += x
+        else:
+            total -= 1
+    return total
+
+running_total([3, 4, 7, 10])
+```
+
+The table below is generated from `results/running-total.json`, using seed 197. `npm test` runs the frozen original generator for the before column and the production generator for the after column on the same recorded input. This reproduces the five original questions in the request.
+
+| # | Before (answer) | After (answer) |
+| --- | --- | --- |
+| 1 | How many line events occurred at line 2 in this recorded run? **1** | At the end of the 3rd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`? **2** |
+| 2 | Before line 4 at step 6 (running_total call #1), what was i? **0** | What value did `running_total` return? **12** |
+| 3 | After completed iteration 3 of the loop at line 3, on returning to its header (call #1), what was x? **7** | How many times did the line `total -= 1` (line 7) run? **2** |
+| 4 | How many call events occurred for running_total@1 in this recorded run? **1** | After the loop `for i, x in enumerate(xs)` finished in `running_total`, what was `total`? **12** |
+| 5 | Before line 7 at step 13 (running_total call #1), what was x? **7** | At the end of the 2nd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`? **3** |
+
+The new four-choice questions, in displayed order:
+
+| # | Choices A / B / C / D | Correct answer | Replay range (inclusive) |
+| --- | --- | --- | --- |
+| 1 | `2` / `12` / `-1` / `3` | **A: 2** | 11–14 |
+| 2 | `3` / `2` / `-1` / `12` | **D: 12** | 18–20 |
+| 3 | `4` / `2` / `3` / `1` | **B: 2** | 10–16 |
+| 4 | `2` / `-1` / `12` / `3` | **C: 12** | 14–18 |
+| 5 | `-1` / `0` / `2` / `3` | **D: 3** | 8–11 |
+
+To reproduce the production JSON:
+
+```sh
+node cli.mjs quiz fixtures/running_total.py --json
+```
 
 ## Measured verification
 
-These results come from the commands and saved stdout/JSON in `results/`, on 2026-11-22. They are observations from this environment, not cross-platform performance promises. No competition page, Devpost page, web search, or external application was consulted.
+The following numbers come from the final commands run for this change on 2026-11-22, and their generated JSON. No competition page, Devpost page, web search, or external app was consulted. Dependencies were installed with `npm ci`; browser requests in the test were restricted to the local server. Other inherited result files are not used as new measurements here.
 
-`npm view pyodide dist-tags version --json` reported `latest: 314.0.8`; that exact version is pinned in `package.json` and `package-lock.json`. The registry response is saved in `results/npm-version.json`. Tested versions: Node v26.13.0, npm 11.20.0, Pyodide Python 3.14.2, host CPython 3.14.4, Playwright 1.65.1, and Chromium 153.0.8010.0. Dependency output is in `results/dependencies.log`.
-
-| Command / check | Observed output | Result |
+| Command | Measured result | Evidence |
 | --- | --- | --- |
-| `npm ci` | Added 24 packages; audited 25; npm reported 0 vulnerabilities | Passed; output saved in `results/install.stdout.log` |
-| `npm test` — 18 example functions | 18/18 complete records matched, excluding only elapsed duration; each produced 5 questions | Passed |
-| `npm test` — all comparable cases | 32/32 matched; the time-cutoff case compares an equal-length trace prefix | Passed |
-| `npm test` — independent answer oracle | 121/121 generated answers matched CPython; 815 assertions also checked determinism, choices, observed distractors, grading, and replay | Passed |
-| `npm run test:cli` | 7/7 CLI scenarios passed; all 14 generated answers independently matched CPython | Passed |
-| `npm run test:browser` | 5 questions rendered; 5/5 browser answers independently matched CPython; correct grading 5/5, one wrong 4/5, 7 saved replay steps | Passed |
-| `npm run test:browser` — configurable URL | Explicit same-origin `indexURL` produced 5 questions | Passed |
-| `npm run test:browser` — observed network | 53 requests, 0 external requests, 0 non-GET requests, 0 request bodies, 0 page errors | Passed for tested runs |
+| `npm test` — original regression suite | Records 32/32; answers 121/121; 815 counted assertions | `results/legacy-core.json`, `results/legacy-oracle-checks.json` |
+| `npm test` — current generator | Original sample records 18/18; all records 40/40; answers 260/260 across four seeds | `results/core.json`, `results/oracle-checks.json` |
+| `npm test` — question quality | 40 cases × 4 seeds = 160 quizzes / 260 questions; internal terms 0; trivial questions 0; maximum of one type 2 | `results/core.json` → `quality` |
+| `npm run test:cli` | Scenarios 7/7; original answer regressions 14/14; current answers 8/8 | `results/cli.json`, `results/cli-entry.json` |
+| `npm run test:browser` | 5 questions / 20 choices rendered; answers 5/5; all-correct grade 5/5; one-wrong grade 4/5; zero-question reason displayed | `results/browser.json`, `results/smoke.png` |
+| `npm run test:browser` — observed traffic | 53 requests; external 0; non-GET 0; request bodies 0; page errors 0 | `results/browser-requests.json` |
 
-The 18 fixtures cover for-loops, nested loops, while, break/continue, factorial and Fibonacci recursion, aliased list mutation, dictionaries, strings, handled and unhandled exceptions, list and dictionary comprehensions, branches, closures, tuple unpacking, loop-else, and a standard-library import. Per-fixture step counts and matches are in `results/core.json`.
+`tests/legacy-quiz.mjs` is a test-only frozen copy of the old generator. `tests/legacy-core.mjs` retains the original 32 cases and explicitly requires all 121 original answer checks, while grading uses the production `gradeQuiz`. The CLI also retains all 14 original answer checks. These old prompts are never used by the application. New selected questions have their own oracle checks; fewer questions on simple programs do not silently shrink the original regression denominator.
 
-The independent oracle is `tests/cpython_oracle.py`. The test harness invokes `python3 -S tests/cpython_oracle.py` with JSON on stdin. It runs the exact same recorder, but independently counts events and reads/validates answer states in Python; it does not import or call the JS generator. Loop-end targets are independently checked by partitioning the CPython events at loop-header visits. For the wall-clock cutoff case, CPython uses the observed Pyodide step count as its cap, since two interpreters cannot be expected to produce the same number of events in a fixed number of milliseconds. That prefix's generated question is also checked, rather than omitted from the answer denominator.
+`tests/quality.mjs` checks learner-visible prompts and choices, independent of ranking scores. It checks the type cap, distinct choices, constant/element exclusions, and each distractor's recorded provenance. `tests/cpython_oracle.py` independently evaluates every answer from CPython snapshots, validates loop-pass and branch targets, and uses Python's AST to reject trivial targets. It imports no JavaScript generator. The original 18 examples and 14 edge cases remain; eight additional cases cover `running_total`, four observed branches, constants/element aliases, indistinguishable calls, early return, a same-line loop, Unicode element aliases, and repeated accumulator values. All four tested seeds (197, 1, 17, 999) go through the answer oracle.
 
-| `npm test` edge case | Observed output / number | Result |
-| --- | --- | --- |
-| `while True: pass`, request 200,000 steps | Stopped at exactly 100,000; `Execution stopped: step limit reached.` | Passed |
-| Same loop, 1,000-step limit | Stopped at exactly 1,000 | Passed |
-| Same loop, 10 ms time limit | 909 steps; 66.695 ms measured recorder duration; `Execution stopped: time limit reached.` | Passed; deadline is cooperative, not exact |
-| Deep recursion, depth limit 32 | 67 events; `Execution stopped: call depth limit reached.` | Passed |
-| `input()` | `Interactive input is not supported.` | Passed |
-| `import requests` | `Library unavailable: requests.` | Passed |
-| Invalid syntax | `Syntax error on line 1.` | Passed |
-| Unhandled exception in `finally_exception` | `Execution failed: ValueError: bad` | Passed |
-| Mutable, cyclic, and large values | Historical list states retained; repr bounds and cycle markers checked | Passed |
-| Large stdout | Exactly 8,192 stored characters and a truncation flag | Passed |
-
-The 100,000-step test produced a 24,189,232-byte serialized record, took 1,846.686 ms including the Pyodide/JSON boundary, and spent 51.016 ms generating its quiz. These are measurements of this simple loop, not memory-usage measurements or worst-case bounds.
-
-`npm run test:browser` opens a fresh headless Chromium context for the cold measurement. It then reloads the page in the same context for the cache-enabled measurement, creating a new worker and interpreter. Each timing below is one observation. The cache-enabled reload still made 2 server requests, including 1 WASM asset request; it was not a fully offline or entirely cache-served run.
-
-| Browser timing | Seconds |
-| --- | ---: |
-| Cold navigation to 5 displayed questions | 2.320 |
-| Cold run invocation to 5 questions | 2.220 |
-| Cache-enabled navigation to 5 displayed questions | 2.248 |
-| Cache-enabled run invocation to 5 questions | 2.167 |
-| Stop a worker blocked in `time.sleep(60)`, restart to ready | 1.883 |
-| Same stop/restart, through 5 questions from the recovered worker | 1.891 |
-| Automatic termination with a 150 ms parent deadline | 0.150 |
-
-The automatic-deadline test then successfully produced 5 questions in a fresh worker. Raw precision, request logs, and a smoke-page screenshot are in `results/browser.json`, `results/browser-requests.json`, and `results/smoke.png`. CLI cases and their exact commands, exit codes, messages, and durations are in `results/cli.json`; the direct entry-command JSON is `results/cli-entry.json`.
-
-Two development failures are retained: `results/core.first-run.log` shows that host CPython had `requests` installed while Pyodide did not (29/30 initial comparable cases). The final CPython test uses `-S` to exclude installed site packages and match the intended baseline. `results/core.distractor-refinement.log` records a temporary insufficient-question failure after fabricated value distractors were removed; trace-derived count questions fixed that case. Both final suites pass. These failed attempts are not represented as successful measurements.
+Complete records are compared except elapsed duration. The time-limit case compares exactly the Pyodide prefix using the same step cap in CPython. The 100,000-step ceiling, immutable snapshots, bounded representations/output, worker cancellation/restart, hard deadlines, errors, and configurable asset URL remain covered. The browser still verifies recovery and explicit same-origin asset loading. A simple assignment now produces zero questions and a reason.
 
 ## Privacy and remaining limitations
 

@@ -1,0 +1,1111 @@
+{
+  "source": "def running_total(xs):\n    total = 0\n    for i, x in enumerate(xs):\n        if x % 2 == 0:\n            total += x\n        else:\n            total -= 1\n    return total\n\nrunning_total([3, 4, 7, 10])\n",
+  "record": {
+    "schemaVersion": 1,
+    "status": "ok",
+    "message": null,
+    "trace": [
+      {
+        "step": 0,
+        "line": 0,
+        "event": "call",
+        "callId": 1,
+        "function": "<module>",
+        "functionId": "<module>@1",
+        "invocation": 1,
+        "depth": 0,
+        "parentCallId": null,
+        "locals": {
+          "__name__": {
+            "type": "str",
+            "repr": "'__main__'",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 1,
+        "line": 1,
+        "event": "line",
+        "callId": 1,
+        "function": "<module>",
+        "functionId": "<module>@1",
+        "invocation": 1,
+        "depth": 0,
+        "parentCallId": null,
+        "locals": {
+          "__name__": {
+            "type": "str",
+            "repr": "'__main__'",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 2,
+        "line": 10,
+        "event": "line",
+        "callId": 1,
+        "function": "<module>",
+        "functionId": "<module>@1",
+        "invocation": 1,
+        "depth": 0,
+        "parentCallId": null,
+        "locals": {
+          "__name__": {
+            "type": "str",
+            "repr": "'__main__'",
+            "truncated": false
+          },
+          "running_total": {
+            "type": "function",
+            "repr": "<function running_total>",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 3,
+        "line": 1,
+        "event": "call",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 4,
+        "line": 2,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 5,
+        "line": 3,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "total": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 6,
+        "line": 4,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 7,
+        "line": 7,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 8,
+        "line": 3,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "0",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "-1",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 9,
+        "line": 4,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "1",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "-1",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "4",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 10,
+        "line": 5,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "1",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "-1",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "4",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 11,
+        "line": 3,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "1",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "4",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 12,
+        "line": 4,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "7",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 13,
+        "line": 7,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "7",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 14,
+        "line": 3,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "7",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 15,
+        "line": 4,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "10",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 16,
+        "line": 5,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "2",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "10",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 17,
+        "line": 3,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "12",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "10",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 18,
+        "line": 8,
+        "event": "line",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "12",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "10",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false
+      },
+      {
+        "step": 19,
+        "line": 8,
+        "event": "return",
+        "callId": 2,
+        "function": "running_total",
+        "functionId": "running_total@1",
+        "invocation": 1,
+        "depth": 1,
+        "parentCallId": 1,
+        "locals": {
+          "i": {
+            "type": "int",
+            "repr": "3",
+            "truncated": false
+          },
+          "total": {
+            "type": "int",
+            "repr": "12",
+            "truncated": false
+          },
+          "x": {
+            "type": "int",
+            "repr": "10",
+            "truncated": false
+          },
+          "xs": {
+            "type": "list",
+            "repr": "[3, 4, 7, 10]",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false,
+        "returnValue": {
+          "type": "int",
+          "repr": "12",
+          "truncated": false
+        },
+        "returnKind": "return"
+      },
+      {
+        "step": 20,
+        "line": 10,
+        "event": "return",
+        "callId": 1,
+        "function": "<module>",
+        "functionId": "<module>@1",
+        "invocation": 1,
+        "depth": 0,
+        "parentCallId": null,
+        "locals": {
+          "__name__": {
+            "type": "str",
+            "repr": "'__main__'",
+            "truncated": false
+          },
+          "running_total": {
+            "type": "function",
+            "repr": "<function running_total>",
+            "truncated": false
+          }
+        },
+        "localsTruncated": false,
+        "returnValue": {
+          "type": "NoneType",
+          "repr": "None",
+          "truncated": false
+        },
+        "returnKind": "return"
+      }
+    ],
+    "truncation": null,
+    "structure": {
+      "loops": [
+        {
+          "header": 3,
+          "firstBodyLine": 4,
+          "bodyEnd": 7
+        }
+      ],
+      "branches": [
+        {
+          "header": 4,
+          "trueLine": 5,
+          "falseLine": 7,
+          "endLine": 7
+        }
+      ]
+    },
+    "stdout": "",
+    "stderr": "",
+    "outputTruncated": false,
+    "stats": {
+      "steps": 21,
+      "calls": 2,
+      "durationMs": 1.043
+    }
+  },
+  "before": {
+    "schemaVersion": 1,
+    "seed": 197,
+    "questions": [
+      {
+        "id": "q1",
+        "kind": "line_count",
+        "prompt": "How many line events occurred at line 2 in this recorded run?",
+        "answer": "1",
+        "target": {
+          "line": 2
+        },
+        "options": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ],
+        "correctIndex": 3,
+        "evidence": {
+          "steps": [
+            4
+          ],
+          "lines": [
+            2
+          ]
+        },
+        "replay": {
+          "start": 1,
+          "end": 7
+        }
+      },
+      {
+        "id": "q2",
+        "kind": "local_value",
+        "prompt": "Before line 4 at step 6 (running_total call #1), what was i?",
+        "answer": "0",
+        "target": {
+          "step": 6,
+          "name": "i"
+        },
+        "options": [
+          "1",
+          "0",
+          "3",
+          "2"
+        ],
+        "correctIndex": 1,
+        "evidence": {
+          "steps": [
+            6
+          ],
+          "lines": [
+            4
+          ]
+        },
+        "replay": {
+          "start": 3,
+          "end": 9
+        }
+      },
+      {
+        "id": "q3",
+        "kind": "loop_end",
+        "prompt": "After completed iteration 3 of the loop at line 3, on returning to its header (call #1), what was x?",
+        "answer": "7",
+        "target": {
+          "step": 14,
+          "name": "x",
+          "header": 3,
+          "iteration": 3,
+          "callId": 2
+        },
+        "options": [
+          "3",
+          "7",
+          "4",
+          "10"
+        ],
+        "correctIndex": 1,
+        "evidence": {
+          "steps": [
+            14
+          ],
+          "lines": [
+            3
+          ]
+        },
+        "replay": {
+          "start": 11,
+          "end": 17
+        }
+      },
+      {
+        "id": "q4",
+        "kind": "call_count",
+        "prompt": "How many call events occurred for running_total@1 in this recorded run?",
+        "answer": "1",
+        "target": {
+          "functionId": "running_total@1"
+        },
+        "options": [
+          "0",
+          "3",
+          "2",
+          "1"
+        ],
+        "correctIndex": 3,
+        "evidence": {
+          "steps": [
+            3
+          ],
+          "lines": [
+            1
+          ]
+        },
+        "replay": {
+          "start": 0,
+          "end": 6
+        }
+      },
+      {
+        "id": "q5",
+        "kind": "local_value",
+        "prompt": "Before line 7 at step 13 (running_total call #1), what was x?",
+        "answer": "7",
+        "target": {
+          "step": 13,
+          "name": "x"
+        },
+        "options": [
+          "10",
+          "7",
+          "3",
+          "4"
+        ],
+        "correctIndex": 1,
+        "evidence": {
+          "steps": [
+            13
+          ],
+          "lines": [
+            7
+          ]
+        },
+        "replay": {
+          "start": 10,
+          "end": 16
+        }
+      }
+    ],
+    "reason": null,
+    "partialTrace": false
+  },
+  "after": {
+    "schemaVersion": 1,
+    "seed": 197,
+    "questions": [
+      {
+        "id": "q1",
+        "kind": "loop_end",
+        "prompt": "At the end of the 3rd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`?",
+        "answer": "2",
+        "target": {
+          "step": 14,
+          "name": "total",
+          "header": 3,
+          "iteration": 3,
+          "callId": 2
+        },
+        "replay": {
+          "start": 11,
+          "end": 14
+        },
+        "choices": [
+          "2",
+          "12",
+          "-1",
+          "3"
+        ],
+        "options": [
+          "2",
+          "12",
+          "-1",
+          "3"
+        ],
+        "correctIndex": 0,
+        "distractors": [
+          {
+            "value": "3",
+            "step": 11,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "12",
+            "step": 17,
+            "basis": "later_state"
+          },
+          {
+            "value": "-1",
+            "step": 8,
+            "basis": "earlier_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            14
+          ],
+          "lines": [
+            3
+          ]
+        }
+      },
+      {
+        "id": "q2",
+        "kind": "return_value",
+        "prompt": "What value did `running_total` return?",
+        "answer": "12",
+        "target": {
+          "step": 19
+        },
+        "replay": {
+          "start": 18,
+          "end": 20
+        },
+        "choices": [
+          "3",
+          "2",
+          "-1",
+          "12"
+        ],
+        "options": [
+          "3",
+          "2",
+          "-1",
+          "12"
+        ],
+        "correctIndex": 3,
+        "distractors": [
+          {
+            "value": "2",
+            "step": 14,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "3",
+            "step": 11,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "-1",
+            "step": 8,
+            "basis": "earlier_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            19
+          ],
+          "lines": [
+            8
+          ]
+        }
+      },
+      {
+        "id": "q3",
+        "kind": "branch_count",
+        "prompt": "How many times did the line `total -= 1` (line 7) run?",
+        "answer": "2",
+        "target": {
+          "line": 7
+        },
+        "replay": {
+          "start": 10,
+          "end": 16
+        },
+        "choices": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "options": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "correctIndex": 1,
+        "distractors": [
+          {
+            "value": "1",
+            "basis": "count_offset",
+            "offset": -1
+          },
+          {
+            "value": "3",
+            "basis": "count_offset",
+            "offset": 1
+          },
+          {
+            "value": "4",
+            "line": 4,
+            "basis": "observed_count"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            7,
+            13
+          ],
+          "lines": [
+            7
+          ]
+        }
+      },
+      {
+        "id": "q4",
+        "kind": "after_loop",
+        "prompt": "After the loop `for i, x in enumerate(xs)` finished in `running_total`, what was `total`?",
+        "answer": "12",
+        "target": {
+          "step": 18,
+          "name": "total",
+          "header": 3,
+          "callId": 2
+        },
+        "replay": {
+          "start": 14,
+          "end": 18
+        },
+        "choices": [
+          "2",
+          "-1",
+          "12",
+          "3"
+        ],
+        "options": [
+          "2",
+          "-1",
+          "12",
+          "3"
+        ],
+        "correctIndex": 2,
+        "distractors": [
+          {
+            "value": "2",
+            "step": 14,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "3",
+            "step": 11,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "-1",
+            "step": 8,
+            "basis": "earlier_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            18
+          ],
+          "lines": [
+            8
+          ]
+        }
+      },
+      {
+        "id": "q5",
+        "kind": "loop_end",
+        "prompt": "At the end of the 2nd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`?",
+        "answer": "3",
+        "target": {
+          "step": 11,
+          "name": "total",
+          "header": 3,
+          "iteration": 2,
+          "callId": 2
+        },
+        "replay": {
+          "start": 8,
+          "end": 11
+        },
+        "choices": [
+          "-1",
+          "0",
+          "2",
+          "3"
+        ],
+        "options": [
+          "-1",
+          "0",
+          "2",
+          "3"
+        ],
+        "correctIndex": 3,
+        "distractors": [
+          {
+            "value": "-1",
+            "step": 8,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "2",
+            "step": 14,
+            "basis": "later_state"
+          },
+          {
+            "value": "0",
+            "step": 5,
+            "basis": "earlier_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            11
+          ],
+          "lines": [
+            3
+          ]
+        }
+      }
+    ],
+    "reason": null,
+    "selection": {
+      "requested": 5,
+      "available": 8,
+      "selected": 5,
+      "maxPerKind": 2,
+      "rejected": {
+        "insufficientChoices": 4,
+        "ambiguousContext": 0
+      }
+    },
+    "partialTrace": false
+  }
+}

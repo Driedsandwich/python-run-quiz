@@ -1,14 +1,33 @@
-/** Deterministic questions from observed trace facts only. No AI or source execution. */
-export function generateQuiz(record, { seed = 197, count = 5 } = {}) {
+/** Questions use source text for labels and recorded observations for every answer. */
+export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}) {
   const trace = record.trace ?? [];
+  const lines = source.split('\n');
+  const code = line => (lines[line - 1] ?? '').trim();
+  const quote = line => `\`${code(line)}\` (line ${line})`;
+  const loopText = loop => `\`${code(loop.header).replace(/:\s*(?:#.*)?$/, '')}\``;
+  const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th')}`;
+  const readable = v => v && !v.truncated && !['function', 'module'].includes(v.type);
+  const loops = record.structure?.loops ?? [];
+  const branches = record.structure?.branches ?? [];
+  // Source recognition is deliberately conservative; no Python expressions are evaluated.
+  const bindings = new Set(loops.flatMap(loop => {
+    const match = code(loop.header).match(/^for\s+(.+?)\s+in\s/);
+    return match ? match[1].match(/[_\p{ID_Start}][_\p{ID_Continue}]*/gu) ?? [] : [];
+  }));
+  // Direct aliases of a loop element/counter are equally trivial.
+  const copies = lines.map(line => line.trim().match(/^([_\p{ID_Start}][_\p{ID_Continue}]*)\s*=\s*([_\p{ID_Start}][_\p{ID_Continue}]*)\s*(?:#.*)?$/u)).filter(Boolean);
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const [, name, value] of copies) if (bindings.has(value) && !bindings.has(name)) { bindings.add(name); changed = true; }
+  }
+  const outerLoops = loops.filter(loop => !loops.some(other => other !== loop &&
+    other.header < loop.header && loop.header <= other.bodyEnd));
   let randomState = (Number(seed) >>> 0) || 1;
   const random = () => {
-    randomState ^= randomState << 13;
-    randomState ^= randomState >>> 17;
-    randomState ^= randomState << 5;
+    randomState ^= randomState << 13; randomState ^= randomState >>> 17; randomState ^= randomState << 5;
     return (randomState >>> 0) / 4294967296;
   };
-  const shuffle = (values) => {
+  const shuffle = values => {
     const a = [...values];
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
@@ -16,146 +35,223 @@ export function generateQuiz(record, { seed = 197, count = 5 } = {}) {
     }
     return a;
   };
-  const facts = [];
-  const lineVisits = new Map();
-  const functionCalls = new Map();
-  const exceptions = new Map();
-  const histories = new Map();
-  const returns = [];
-  const nearbyValues = (history, at, type) => {
-    // Keep distinct states, then choose the nearest occurrences of each value.
-    // Linear scan, bounded output; candidates per history are capped below.
-    const distances = new Map();
-    for (const h of history) {
-      if (type && h.type !== type) continue;
-      const distance = Math.abs(h.step - at);
-      if (!distances.has(h.value) || distance < distances.get(h.value)) distances.set(h.value, distance);
-    }
-    return [...distances].sort((a, b) => a[1] - b[1]).slice(0, 4).map(([value]) => value);
-  };
-  const add = (kind, prompt, answer, target, evidenceSteps, pool = []) => {
-    facts.push({ kind, prompt, answer, target, evidenceSteps, pool });
-  };
+  const byCall = new Map(), lineVisits = new Map(), returnPools = new Map(), returnPositions = new Map();
   for (const step of trace) {
-    if (step.event === 'call' && step.function !== '<module>') {
-      const visits = functionCalls.get(step.functionId) ?? [];
-      visits.push(step.step);
-      functionCalls.set(step.functionId, visits);
-    }
-    if (step.event === 'exception') {
-      const visits = exceptions.get(step.exception.type) ?? [];
-      visits.push(step.step);
-      exceptions.set(step.exception.type, visits);
+    if (!byCall.has(step.callId)) byCall.set(step.callId, { steps: [], lines: [], histories: new Map() });
+    const call = byCall.get(step.callId);
+    call.steps.push(step);
+    if (step.event === 'return' && step.returnKind === 'return' && readable(step.returnValue)) {
+      const key = `${step.functionId}:${step.returnValue.type}`;
+      const pool = returnPools.get(key) ?? [];
+      returnPositions.set(step.step, pool.length);
+      pool.push({ value: step.returnValue.repr, step: step.step, basis: 'other_return' });
+      returnPools.set(key, pool);
     }
     if (step.event === 'line') {
+      call.lines.push(step);
       const visits = lineVisits.get(step.line) ?? [];
-      visits.push(step.step);
-      lineVisits.set(step.line, visits);
+      visits.push(step.step); lineVisits.set(step.line, visits);
     }
     for (const [name, value] of Object.entries(step.locals)) {
-      if (value.truncated || ['function', 'module'].includes(value.type) || name === '__name__') continue;
-      const key = `${step.functionId}:${name}`;
-      const history = histories.get(key) ?? [];
-      history.push({ step: step.step, value: value.repr, type: value.type });
-      histories.set(key, history);
-    }
-    if (step.event === 'return' && step.returnKind === 'return' && step.function !== '<module>' && !step.returnValue.truncated) {
-      returns.push(step);
+      if (!readable(value) || name === '__name__') continue;
+      const history = call.histories.get(name) ?? [];
+      // Store transitions, not repeated identical snapshots.
+      if (history.at(-1)?.value !== value.repr || history.at(-1)?.type !== value.type)
+        history.push({ step: step.step, value: value.repr, type: value.type });
+      call.histories.set(name, history);
     }
   }
-  for (const [line, visits] of lineVisits) {
-    const n = visits.length;
-    add('line_count', `How many line events occurred at line ${line} in this recorded run?`, String(n),
-      { line }, visits, [String(n - 1), String(n + 1), String(n + 2)]);
+  const contexts = new Map(), functionOccurrences = new Map();
+  for (const call of byCall.values()) {
+    const id = call.steps[0].functionId;
+    functionOccurrences.set(id, (functionOccurrences.get(id) ?? 0) + 1);
   }
-  for (const [functionId, visits] of functionCalls) {
-    const n = visits.length;
-    add('call_count', `How many call events occurred for ${functionId} in this recorded run?`, String(n),
-      { functionId }, visits, [String(n - 1), String(n + 1), String(n + 2)]);
+  for (const call of byCall.values()) {
+    const first = call.steps[0];
+    const args = Object.entries(first.locals).filter(([name, v]) => name !== '__name__' && readable(v));
+    call.label = first.function === '<module>' ? 'this run' :
+      `\`${first.function.replaceAll('.<locals>.', '.')}\`${functionOccurrences.get(first.functionId) > 1 && args.length ?
+        ` starting with ${args.map(([n, v]) => `\`${n} = ${v.repr}\``).join(', ')}` : ''}`;
+    const key = `${first.functionId}:${JSON.stringify(args)}`;
+    contexts.set(key, (contexts.get(key) ?? 0) + 1);
+    call.contextKey = key;
   }
-  for (const [exceptionType, visits] of exceptions) {
-    const n = visits.length;
-    add('exception_count', `How many ${exceptionType} exception events were recorded (including propagation between frames)?`, String(n),
-      { exceptionType }, visits, [String(n - 1), String(n + 1), String(n + 2)]);
-  }
-  for (const step of returns) {
-    const neighbors = returns.filter(s => s.functionId === step.functionId && s !== step)
-      .sort((a, b) => Math.abs(a.step - step.step) - Math.abs(b.step - step.step));
-    add('return_value', `What value did ${step.function} call #${step.invocation} return at step ${step.step}?`,
-      step.returnValue.repr, { step: step.step }, [step.step],
-      [...neighbors.filter(s => s.returnValue.type === step.returnValue.type).map(s => s.returnValue.repr),
-        ...Object.values(step.locals).filter(v => !v.truncated && v.type === step.returnValue.type).map(v => v.repr)]);
-  }
-  for (const [key, history] of histories) {
-    const name = key.slice(key.lastIndexOf(':') + 1);
-    // Sampling candidates bounds quiz cost even for a 100,000-step trace.
-    const stride = Math.max(1, Math.ceil(history.length / 32));
-    for (let i = 0; i < history.length; i += stride) {
-      const h = history[i], step = trace[h.step];
-      if (step.event !== 'line') continue;
-      const nearby = nearbyValues(history, h.step, h.type);
-      const kind = h.type === 'list' ? 'list_value' : 'local_value';
-      add(kind, `Before line ${step.line} at step ${step.step} (${step.function} call #${step.invocation}), what was ${name}?`,
-        h.value, { step: step.step, name }, [step.step], nearby);
+  const facts = [], rejected = { insufficientChoices: 0, ambiguousContext: 0 };
+  const nearby = (call, name, step, type) => [...(call.histories.get(name) ?? [])]
+    .filter(h => h.type === type).sort((a, b) => Math.abs(a.step - step) - Math.abs(b.step - step))
+    .map(h => ({ value: h.value, step: h.step, basis: h.step < step ? 'earlier_state' : 'later_state' }));
+  const add = (kind, prompt, answer, target, evidenceSteps, pool, score = 0, replay) => {
+    if (!source) return;
+    const distinct = new Map();
+    for (const item of pool) if (item.value !== answer && !distinct.has(item.value)) distinct.set(item.value, item);
+    const alternatives = [...distinct.values()];
+    if (alternatives.length < 3) { rejected.insufficientChoices++; return; }
+    facts.push({ kind, prompt, answer, target, evidenceSteps, alternatives: alternatives.slice(0, 3), score,
+      replay: replay ?? { start: Math.max(0, evidenceSteps[0] - 1), end: Math.min(trace.length - 1, evidenceSteps.at(-1) + 1) } });
+  };
+  // Only repeated executable statements inside branches: never loop tests, definitions,
+  // initializers, or one-time lines. Counts concern exactly the recorded portion.
+  const branchLines = new Set();
+  for (const branch of branches) {
+    for (let line = branch.trueLine; line <= branch.endLine; line++) {
+      if (lineVisits.has(line) && code(line) && !/^(?:if|elif|else|for|while|def|class|try|except|finally)\b/.test(code(line)))
+        branchLines.add(line);
     }
   }
-  // Only claim an iteration ended when an observed body returns to its header.
-  // Break/return exits are deliberately excluded from this question type.
-  const byCall = new Map();
-  for (const step of trace) {
-    if (step.event !== 'line') continue;
-    const own = byCall.get(step.callId) ?? [];
-    own.push(step);
-    byCall.set(step.callId, own);
+  const observedCounts = [...lineVisits].filter(([line]) => !loops.some(loop => loop.header === line))
+    .map(([line, visits]) => ({ value: String(visits.length), line, basis: 'observed_count' }));
+  for (const line of branchLines) {
+    const visits = lineVisits.get(line), n = visits.length;
+    if (n <= 1) continue;
+    add('branch_count', `How many times did the line ${quote(line)} run${record.status === 'ok' ? '' : ' in the recorded part of this run'}?`, String(n), { line }, visits,
+      [{ value: String(n - 1), basis: 'count_offset', offset: -1 },
+        { value: String(n + 1), basis: 'count_offset', offset: 1 },
+        ...[...observedCounts].sort((a, b) => Math.abs(Number(a.value) - n) - Math.abs(Number(b.value) - n))], 60,
+      { start: Math.max(0, visits.at(-1) - 3), end: Math.min(trace.length - 1, visits.at(-1) + 3) });
   }
-  for (const own of byCall.values()) {
-    for (const loop of record.structure?.loops ?? []) {
-      let iteration = 0, entered = false, used = 0;
-      for (const step of own) {
-        if (used >= 32) break;
-        if (step.line === loop.firstBodyLine && step.line !== loop.header) entered = true;
-        if (step.line === loop.header && entered) {
-          iteration++; entered = false; used++;
-          for (const [name, value] of Object.entries(step.locals)) {
-            if (value.truncated || !['int', 'float', 'list', 'str'].includes(value.type)) continue;
-            const history = histories.get(`${step.functionId}:${name}`) ?? [];
-            const nearby = nearbyValues(history, step.step, value.type);
-            add('loop_end', `After completed iteration ${iteration} of the loop at line ${loop.header}, on returning to its header (call #${step.invocation}), what was ${name}?`,
-              value.repr, { step: step.step, name, header: loop.header, iteration, callId: step.callId }, [step.step], nearby);
+  for (const call of byCall.values()) {
+    // Arguments distinguish recursive/repeated invocations without exposing internal IDs.
+    // If the same arguments recur, omit ambiguous state questions.
+    if (contexts.get(call.contextKey) > 1) { rejected.ambiguousContext++; continue; }
+    const changed = name => !bindings.has(name) && new Set((call.histories.get(name) ?? []).map(h => h.value)).size > 1;
+    const own = call.lines;
+    const completed = [];
+    for (const loop of outerLoops) {
+      if (loop.firstBodyLine === loop.header || !/^(for|while)\b.*:\s*(#.*)?$/.test(code(loop.header))) continue;
+      let entered = false, start = null, iteration = 0;
+      const passes = [];
+      for (let i = 0; i < own.length; i++) {
+        const step = own[i];
+        if (step.line === loop.firstBodyLine && start) entered = true;
+        if (step.line === loop.header) {
+          if (entered && start) {
+            iteration++;
+            passes.push({ start, end: step, iteration });
           }
+          entered = false; start = step;
+        } else if (step.line < loop.header || step.line > loop.bodyEnd) {
+          // Break/return exits do not prove a completed pass.
+          if (start && !entered && passes.length && !/^else\s*:/.test(code(loop.bodyEnd + 1))) {
+            const last = passes.at(-1);
+            if (last.end === start) {
+              for (const [name, value] of Object.entries(step.locals)) {
+                if (!readable(value) || !changed(name) || !passes.some(p =>
+                  p.start.locals[name]?.repr !== p.end.locals[name]?.repr)) continue;
+                add('after_loop', `After the loop ${loopText(loop)} finished in ${call.label}, what was \`${name}\`?`,
+                  value.repr, { step: step.step, name, header: loop.header, callId: step.callId }, [step.step],
+                  nearby(call, name, step.step, value.type), 55,
+                  { start: last.start.step, end: step.step });
+              }
+            }
+          }
+          start = null; entered = false;
+        }
+      }
+      // Prefer unique values on central passes; keep a bounded number of candidates.
+      for (const pass of passes) completed.push({ ...pass, loop });
+      const names = new Set(passes.flatMap(p => Object.keys(p.end.locals)));
+      for (const name of names) {
+        if (!changed(name)) continue;
+        const eligible = passes.filter(p => readable(p.end.locals[name]) &&
+          p.start.locals[name]?.repr !== p.end.locals[name]?.repr);
+        const frequency = new Map();
+        for (const p of eligible) {
+          const v = p.end.locals[name].repr; frequency.set(v, (frequency.get(v) ?? 0) + 1);
+        }
+        const rank = p => (frequency.get(p.end.locals[name].repr) === 1 ? 10 : 0) -
+          Math.abs(p.iteration - (passes.length + 1) / 2) / Math.max(1, passes.length);
+        for (const pass of eligible.sort((a, b) => rank(b) - rank(a)).slice(0, 32)) {
+          const step = pass.end, value = step.locals[name];
+          add(value.type === 'list' ? 'list_value' : 'loop_end', `At the end of the ${ordinal(pass.iteration)} pass through the loop ${loopText(loop)} in ${call.label}, what was \`${name}\`?`,
+            value.repr, { step: step.step, name, header: loop.header, iteration: pass.iteration, callId: step.callId }, [step.step],
+            nearby(call, name, step.step, value.type), 90 + rank(pass), { start: pass.start.step, end: step.step });
         }
       }
     }
-  }
-  const usable = facts.map(fact => {
-    const wrong = [...new Set(fact.pool)].filter(x => x !== fact.answer);
-    // Only counts use synthetic off-by-one/two choices. Every value choice
-    // above was actually observed for this variable/function in this trace.
-    if (wrong.length < 3) return null;
-    return { ...fact, options: shuffle([fact.answer, ...wrong.slice(0, 3)]) };
-  }).filter(Boolean);
-  // Prefer variety, then fill with distinct facts. No duplicate padding to five.
-  const candidates = shuffle(usable);
-  const selected = [], kinds = new Set();
-  for (const fact of candidates) {
-    if (!kinds.has(fact.kind) && selected.length < count) {
-      kinds.add(fact.kind); selected.push(fact);
+    // Four-way branch questions require four distinct observed alternatives.
+    // A binary condition alone cannot supply four honest, distinct answers.
+    const elifLines = new Set(branches.map(b => b.falseLine).filter(line => /^elif\b/.test(code(line))));
+    for (const branch of branches.filter(b => !elifLines.has(b.header))) {
+      const arms = [], chain = [branch];
+      let current = branch;
+      while (current) {
+        arms.push(current.trueLine);
+        if (!current.falseLine) break;
+        const next = branches.find(b => b.header === current.falseLine);
+        if (next && /^elif\b/.test(code(next.header))) { chain.push(next); current = next; }
+        else { arms.push(current.falseLine); break; }
+      }
+      const outcomes = [];
+      for (let i = 0; i < own.length; i++) {
+        if (own[i].line !== branch.header) continue;
+        let j = i + 1;
+        while (j < own.length && chain.some(b => b.header === own[j].line)) j++;
+        if (j < own.length && arms.includes(own[j].line))
+          outcomes.push({ decision: own[i], chosen: own[j], value: `The line ${quote(own[j].line)}` });
+      }
+      for (const outcome of outcomes.slice(0, 32)) {
+        const pass = completed.find(p => p.start.step < outcome.decision.step && outcome.decision.step < p.end.step);
+        if (!pass) continue;
+        add('branch_choice', `For the condition ${quote(branch.header)}, which branch ran on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)} in ${call.label}?`,
+          outcome.value, { step: outcome.chosen.step, decisionStep: outcome.decision.step, branch: branch.header,
+            header: pass.loop.header, iteration: pass.iteration, callId: outcome.chosen.callId, line: outcome.chosen.line },
+          [outcome.decision.step, outcome.chosen.step], outcomes.map(o => ({ value: o.value, step: o.chosen.step, basis: 'other_branch' })),
+          80 - Math.abs(pass.iteration - (completed.length + 1) / 2), { start: pass.start.step, end: pass.end.step });
+      }
+    }
+    // Mutated list contents before an unambiguous line; an unchanged input list is excluded.
+    for (const [name, history] of call.histories) {
+      if (!changed(name) || !history.some(h => h.type === 'list')) continue;
+      for (const h of history.slice(1, 33)) {
+        const step = trace[h.step];
+        if (h.type !== 'list' || step.event !== 'line') continue;
+        const pass = completed.find(p => p.start.step < step.step && step.step < p.end.step);
+        if (!pass && own.filter(s => s.line === step.line).length !== 1) continue;
+        add('list_value', `Before the line ${quote(step.line)}${pass ? ` on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)}` : ''} in ${call.label}, what did \`${name}\` contain?`,
+          h.value, { step: step.step, name, ...(pass ? { header: pass.loop.header, iteration: pass.iteration, callId: step.callId } : {}) }, [step.step],
+          nearby(call, name, step.step, h.type), 70 - Math.abs(history.indexOf(h) - history.length / 2));
+      }
+    }
+    for (const step of call.steps.filter(s => s.event === 'return' && s.returnKind === 'return' && s.function !== '<module>')) {
+      const value = step.returnValue;
+      if (!readable(value)) continue;
+      const returnedName = code(step.line).match(/^return\s+([_\p{ID_Start}][_\p{ID_Continue}]*)\s*(?:#.*)?$/u)?.[1];
+      // Skip literal/unchanged-parameter returns, and never mix unrelated local values.
+      const returnExpression = code(step.line).replace(/^return\s+/, '').replace(/#.*$/, '').trim();
+      if (!/^return\b/.test(code(step.line)) || /^(?:None|True|False|[-+]?\d+(?:\.\d+)?|['"])/.test(returnExpression)) continue;
+      if (returnedName && readable(call.steps[0].locals[returnedName]) && !changed(returnedName)) continue;
+      const pool = returnedName ? nearby(call, returnedName, step.step, value.type) : [];
+      const otherReturns = returnPools.get(`${step.functionId}:${value.type}`) ?? [];
+      const position = returnPositions.get(step.step);
+      // Nearby returns are sampled in bounded time, even with many distinct calls.
+      for (let distance = 1; distance <= 32; distance++) {
+        if (otherReturns[position - distance]) pool.push(otherReturns[position - distance]);
+        if (otherReturns[position + distance]) pool.push(otherReturns[position + distance]);
+      }
+      if (returnedName && !changed(returnedName) && pool.every(p => p.value === value.repr)) continue;
+      add('return_value', functionOccurrences.get(step.functionId) === 1 ? `What value did ${call.label} return?` : `For ${call.label}, what value was returned?`, value.repr, { step: step.step }, [step.step], pool, 85);
     }
   }
-  for (const fact of candidates) {
+  // Highest-quality representative of each type first, then at most a second per type.
+  // Seed only breaks equal-score ties and shuffles choices, not educational priority.
+  const candidates = shuffle(facts).sort((a, b) => b.score - a.score);
+  const selected = [], kinds = new Map(), prompts = new Set();
+  for (const cap of [1, 2]) for (const fact of candidates) {
     if (selected.length >= count) break;
-    if (!selected.includes(fact)) selected.push(fact);
+    if ((kinds.get(fact.kind) ?? 0) >= cap || prompts.has(fact.prompt)) continue;
+    kinds.set(fact.kind, (kinds.get(fact.kind) ?? 0) + 1); prompts.add(fact.prompt); selected.push(fact);
   }
   const questions = selected.map((fact, i) => {
-    const { pool, evidenceSteps, ...rest } = fact;
-    const anchor = evidenceSteps.at(-1);
-    return { id: `q${i + 1}`, ...rest, correctIndex: fact.options.indexOf(fact.answer),
-      evidence: { steps: evidenceSteps, lines: [...new Set(evidenceSteps.map(s => trace[s].line))] },
-      replay: { start: Math.max(0, anchor - 3), end: Math.min(trace.length - 1, anchor + 3) },
-    };
+    const { alternatives, evidenceSteps, score, ...rest } = fact;
+    const choices = shuffle([fact.answer, ...alternatives.map(p => p.value)]);
+    return { id: `q${i + 1}`, ...rest, choices, options: choices, correctIndex: choices.indexOf(fact.answer),
+      distractors: alternatives,
+      evidence: { steps: evidenceSteps, lines: [...new Set(evidenceSteps.map(s => trace[s].line))] } };
   });
   return { schemaVersion: 1, seed, questions,
-    reason: questions.length < count ? `Only ${questions.length} distinct questions with four choices could be supported by this trace.` : null,
+    reason: questions.length < count ? (!source ? 'Source text is required to describe the code.' :
+      `Only ${questions.length} questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.`) : null,
+    selection: { requested: count, available: facts.length, selected: questions.length, maxPerKind: 2, rejected },
     partialTrace: record.status !== 'ok' };
 }
 

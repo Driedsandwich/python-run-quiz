@@ -71,267 +71,267 @@
   ],
   "browser": [
     {
-      "url": "http://127.0.0.1:39887/",
+      "url": "http://127.0.0.1:36289/",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/demo.mjs",
+      "url": "http://127.0.0.1:36289/demo.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/client.mjs",
+      "url": "http://127.0.0.1:36289/client.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/worker.mjs",
+      "url": "http://127.0.0.1:36289/worker.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/runtime.mjs",
+      "url": "http://127.0.0.1:36289/runtime.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/recorder.py",
+      "url": "http://127.0.0.1:36289/recorder.py",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide-lock.json",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide-lock.json",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/python_stdlib.zip",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/python_stdlib.zip",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.wasm",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.wasm",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/",
+      "url": "http://127.0.0.1:36289/",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/demo.mjs",
+      "url": "http://127.0.0.1:36289/demo.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/client.mjs",
+      "url": "http://127.0.0.1:36289/client.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/worker.mjs",
+      "url": "http://127.0.0.1:36289/worker.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/runtime.mjs",
+      "url": "http://127.0.0.1:36289/runtime.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/recorder.py",
+      "url": "http://127.0.0.1:36289/recorder.py",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide-lock.json",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide-lock.json",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/python_stdlib.zip",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/python_stdlib.zip",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.wasm",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.wasm",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/worker.mjs",
+      "url": "http://127.0.0.1:36289/worker.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/runtime.mjs",
+      "url": "http://127.0.0.1:36289/runtime.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/recorder.py",
+      "url": "http://127.0.0.1:36289/recorder.py",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide-lock.json",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide-lock.json",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/python_stdlib.zip",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/python_stdlib.zip",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.wasm",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.wasm",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/worker.mjs",
+      "url": "http://127.0.0.1:36289/worker.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/runtime.mjs",
+      "url": "http://127.0.0.1:36289/runtime.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/recorder.py",
+      "url": "http://127.0.0.1:36289/recorder.py",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide-lock.json",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide-lock.json",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/python_stdlib.zip",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/python_stdlib.zip",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.wasm",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.wasm",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/worker.mjs",
+      "url": "http://127.0.0.1:36289/worker.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/runtime.mjs",
+      "url": "http://127.0.0.1:36289/runtime.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/quiz.mjs",
+      "url": "http://127.0.0.1:36289/quiz.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/recorder.py",
+      "url": "http://127.0.0.1:36289/recorder.py",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.mjs",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide-lock.json",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide-lock.json",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/python_stdlib.zip",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/python_stdlib.zip",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.wasm",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.wasm",
       "method": "GET",
       "body": null
     },
     {
-      "url": "http://127.0.0.1:39887/node_modules/pyodide/pyodide.asm.mjs",
+      "url": "http://127.0.0.1:36289/node_modules/pyodide/pyodide.asm.mjs",
       "method": "GET",
       "body": null
     }

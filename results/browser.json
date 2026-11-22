@@ -1,36 +1,47 @@
 {
   "command": "npm run test:browser",
-  "timestamp": "2026-11-22T01:20:35.851Z",
+  "timestamp": "2026-11-22T01:48:01.297Z",
   "status": "passed",
   "chromium": "153.0.8010.0",
   "cold": {
-    "navigationToFiveQuestionsSeconds": 2.319842713,
-    "runToFiveQuestionsSeconds": 2.2195,
+    "navigationToFiveQuestionsSeconds": 3.1294593029999995,
+    "runToFiveQuestionsSeconds": 2.965399999976158,
     "questions": 5,
     "serverRequests": 12
   },
+  "quality": {
+    "questions": 5,
+    "internalTerms": 0,
+    "trivialQuestions": 0,
+    "maxPerKind": 2
+  },
+  "renderedChoices": 20,
   "grading": {
     "allCorrect": 5,
     "withOneWrong": 4,
-    "replaySteps": 7
+    "replaySteps": 4
   },
   "cached": {
-    "navigationToFiveQuestionsSeconds": 2.247552761,
-    "runToFiveQuestionsSeconds": 2.1665,
+    "navigationToFiveQuestionsSeconds": 2.652542729,
+    "runToFiveQuestionsSeconds": 2.562800000011921,
     "questions": 5,
     "serverRequests": 2,
     "pyodideAssetRequests": 1
   },
   "restart": {
-    "stopToReadySeconds": 1.883,
-    "stopToFiveQuestionsSeconds": 1.8913999999761582,
+    "stopToReadySeconds": 2.307399999976158,
+    "stopToFiveQuestionsSeconds": 2.328399999976158,
     "questions": 5,
     "stoppedRunMessage": "Execution stopped by user."
   },
   "hardDeadline": {
-    "stoppedSeconds": 0.15019999998807906,
+    "stoppedSeconds": 0.15130000001192093,
     "message": "Execution stopped: worker deadline reached.",
     "recoveryQuestions": 5
+  },
+  "reducedQuiz": {
+    "questions": 0,
+    "reasonDisplayed": true
   },
   "customIndexURL": {
     "configured": true,

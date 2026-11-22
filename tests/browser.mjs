@@ -5,6 +5,7 @@ import { chromium as playwright } from 'playwright';
 import chromium from '@sparticuz/chromium';
 import { createStaticServer } from '../server.mjs';
 import { samples } from './samples.mjs';
+import { checkQuality } from './quality.mjs';
 
 await mkdir(new URL('../results/', import.meta.url), { recursive: true });
 const requests = [];
@@ -32,6 +33,10 @@ try {
     runToFiveQuestionsSeconds: cold.elapsedMs / 1000, questions: cold.quiz.questions.length, serverRequests: requests.length };
   assert.equal(cold.quiz.questions.length, 5);
   assert.equal(await page.locator('fieldset').count(), 5);
+  summary.quality = checkQuality(cold.quiz, cold.record, sample.source);
+  summary.renderedChoices = await page.locator('fieldset input[type=radio]').count();
+  assert.equal(summary.renderedChoices, 20);
+  assert.deepEqual(await page.locator('legend').allTextContents(), cold.quiz.questions.map(q => q.prompt));
   for (const question of cold.quiz.questions) {
     await page.locator(`input[name="${question.id}"][value="${question.correctIndex}"]`).check();
   }
@@ -85,6 +90,14 @@ try {
   }, sample);
   assert.equal(summary.hardDeadline.message, 'Execution stopped: worker deadline reached.');
   assert.equal(summary.hardDeadline.recoveryQuestions, 5);
+
+  const reduced = await page.evaluate(() => window.harness.run({ source: 'x = 1' }));
+  assert.equal(reduced.quiz.questions.length, 0);
+  assert.ok(reduced.quiz.reason);
+  assert.equal(await page.locator('fieldset').count(), 0);
+  assert.ok((await page.locator('#status').textContent()).includes(reduced.quiz.reason));
+  summary.reducedQuiz = { questions: reduced.quiz.questions.length, reasonDisplayed: true };
+  await page.evaluate(payload => window.harness.run(payload), sample);
 
   summary.customIndexURL = await page.evaluate(async payload => {
     window.harness.client.stop();

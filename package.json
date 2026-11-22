@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Local Python execution traces and deterministic quizzes",
   "scripts": {
-    "test": "node tests/core.mjs",
+    "test": "node tests/legacy-core.mjs && node tests/core.mjs",
     "test:browser": "node tests/browser.mjs",
     "serve": "node server.mjs",
     "test:cli": "node tests/cli.mjs"

@@ -8,7 +8,7 @@ try {
   parentPort.on('message', ({ payload, seed }) => {
     try {
       const record = recorder.record(payload);
-      parentPort.postMessage({ type: 'result', record, quiz: generateQuiz(record, { seed }) });
+      parentPort.postMessage({ type: 'result', record, quiz: generateQuiz(record, { seed, source: payload.source }) });
     } catch (error) {
       parentPort.postMessage({ type: 'error', message: String(error.message ?? error) });
     }

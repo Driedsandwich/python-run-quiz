@@ -1,6 +1,6 @@
 {
-  "command": "npm test",
-  "timestamp": "2026-11-22T01:20:13.492Z",
+  "command": "node tests/core.mjs (via npm test)",
+  "timestamp": "2026-11-22T01:47:54.471Z",
   "versions": {
     "node": "v26.13.0",
     "pyodide": "314.0.8",
@@ -9,25 +9,1315 @@
   },
   "sampleTraceMatches": 18,
   "sampleTraceTotal": 18,
-  "allComparableTraceMatches": 32,
-  "allComparableTraceTotal": 32,
-  "answerMatches": 121,
-  "answerTotal": 121,
-  "assertions": 815,
+  "allComparableTraceMatches": 40,
+  "allComparableTraceTotal": 40,
+  "answerMatches": 260,
+  "answerTotal": 260,
+  "assertions": 615,
+  "quality": {
+    "cases": 40,
+    "quizzes": 160,
+    "questions": 260,
+    "seedsPerCase": 4,
+    "internalTerms": 0,
+    "trivialQuestions": 0,
+    "maxPerKind": 2,
+    "results": [
+      {
+        "name": "running_sum",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_sum",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_sum",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_sum",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "nested_loops",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "nested_loops",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "nested_loops",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "nested_loops",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "while_loop",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "while_loop",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "while_loop",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "while_loop",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "break_continue",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "break_continue",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "break_continue",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "break_continue",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_factorial",
+        "seed": 197,
+        "questions": 2,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_factorial",
+        "seed": 1,
+        "questions": 2,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_factorial",
+        "seed": 17,
+        "questions": 2,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_factorial",
+        "seed": 999,
+        "questions": 2,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_fibonacci",
+        "seed": 197,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_fibonacci",
+        "seed": 1,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_fibonacci",
+        "seed": 17,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "recursion_fibonacci",
+        "seed": 999,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "list_mutation",
+        "seed": 197,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "list_mutation",
+        "seed": 1,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "list_mutation",
+        "seed": 17,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "list_mutation",
+        "seed": 999,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "dictionary",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "dictionary",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "dictionary",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "dictionary",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "strings",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "strings",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "strings",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "strings",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "handled_exception",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "handled_exception",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "handled_exception",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "handled_exception",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "list_comprehension",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "list_comprehension",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "list_comprehension",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "list_comprehension",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "dict_comprehension",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "dict_comprehension",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "dict_comprehension",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "dict_comprehension",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "branches",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "branches",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "branches",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "branches",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "nested_function",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "nested_function",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "nested_function",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "nested_function",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "tuple_unpacking",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "tuple_unpacking",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "tuple_unpacking",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "tuple_unpacking",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "runtime_exception",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "runtime_exception",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "runtime_exception",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "runtime_exception",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "loop_else",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "loop_else",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "loop_else",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "loop_else",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "standard_library",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "standard_library",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "standard_library",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "standard_library",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "step_ceiling",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "step_ceiling",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "step_ceiling",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "step_ceiling",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_steps",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_steps",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_steps",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_steps",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_time",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_time",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_time",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "infinite_time",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "deep_recursion",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "deep_recursion",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "deep_recursion",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "deep_recursion",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "input",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "input",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "input",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "input",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "missing_import",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "missing_import",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "missing_import",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "missing_import",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "syntax",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "syntax",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "syntax",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "syntax",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "one_line",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "one_line",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "one_line",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "one_line",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "empty",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "empty",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "empty",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "empty",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "no_loop",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "no_loop",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "no_loop",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "no_loop",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "mutable_history",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "mutable_history",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "mutable_history",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "mutable_history",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "long_repr",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "long_repr",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "long_repr",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "long_repr",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "stdout",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "stdout",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "stdout",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "stdout",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "finally_exception",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "finally_exception",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "finally_exception",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "finally_exception",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "running_total",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_total",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_total",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "running_total",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "four_branches",
+        "seed": 197,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 1
+      },
+      {
+        "name": "four_branches",
+        "seed": 1,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 1
+      },
+      {
+        "name": "four_branches",
+        "seed": 17,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 1
+      },
+      {
+        "name": "four_branches",
+        "seed": 999,
+        "questions": 5,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 1
+      },
+      {
+        "name": "constants_and_elements",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "constants_and_elements",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "constants_and_elements",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "constants_and_elements",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "repeated_arguments",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "repeated_arguments",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "repeated_arguments",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "repeated_arguments",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "early_return",
+        "seed": 197,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "early_return",
+        "seed": 1,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "early_return",
+        "seed": 17,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "early_return",
+        "seed": 999,
+        "questions": 3,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "same_line_loop",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "same_line_loop",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "same_line_loop",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "same_line_loop",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "unicode_elements",
+        "seed": 197,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "unicode_elements",
+        "seed": 1,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "unicode_elements",
+        "seed": 17,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "unicode_elements",
+        "seed": 999,
+        "questions": 0,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 0
+      },
+      {
+        "name": "repeated_values",
+        "seed": 197,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "repeated_values",
+        "seed": 1,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "repeated_values",
+        "seed": 17,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      },
+      {
+        "name": "repeated_values",
+        "seed": 999,
+        "questions": 4,
+        "internalTerms": 0,
+        "trivialQuestions": 0,
+        "maxPerKind": 2
+      }
+    ]
+  },
   "kinds": [
-    "local_value",
-    "line_count",
     "loop_end",
     "list_value",
-    "call_count",
     "return_value",
-    "exception_count"
+    "after_loop",
+    "branch_count",
+    "branch_choice"
   ],
   "largeTrace": {
     "steps": 100000,
     "serializedRecordBytes": 24189232,
-    "recordIncludingSerializationMs": 1846.686076,
-    "quizMs": 51.01607899999999
+    "recordIncludingSerializationMs": 1886.6557359999997,
+    "quizMs": 54.204097000000274
   },
   "samples": [
     {
@@ -163,9 +1453,9 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 100000,
-      "durationMs": 1360.387,
-      "questions": 1,
-      "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 1394.258,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": {
         "reason": "step_limit",
         "afterStep": 99999
@@ -176,9 +1466,9 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 1000,
-      "durationMs": 8.975,
-      "questions": 1,
-      "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 9.577,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": {
         "reason": "step_limit",
         "afterStep": 999
@@ -189,9 +1479,9 @@
       "status": "truncated",
       "message": "Execution stopped: time limit reached.",
       "steps": 909,
-      "durationMs": 66.695,
-      "questions": 1,
-      "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 66.221,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": {
         "reason": "time_limit",
         "afterStep": 908
@@ -202,9 +1492,9 @@
       "status": "truncated",
       "message": "Execution stopped: call depth limit reached.",
       "steps": 67,
-      "durationMs": 1.25,
-      "questions": 3,
-      "reason": "Only 3 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 1.264,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": {
         "reason": "depth_limit",
         "afterStep": 66
@@ -215,9 +1505,9 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "steps": 4,
-      "durationMs": 0.313,
-      "questions": 2,
-      "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.334,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -225,9 +1515,9 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "steps": 4,
-      "durationMs": 1.449,
-      "questions": 2,
-      "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 1.459,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -235,9 +1525,9 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "steps": 0,
-      "durationMs": 0.512,
+      "durationMs": 0.515,
       "questions": 0,
-      "reason": "Only 0 distinct questions with four choices could be supported by this trace.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -245,9 +1535,9 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.238,
-      "questions": 1,
-      "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.242,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -255,9 +1545,9 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.175,
-      "questions": 1,
-      "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.188,
+      "questions": 0,
+      "reason": "Source text is required to describe the code.",
       "truncation": null
     },
     {
@@ -265,9 +1555,9 @@
       "status": "ok",
       "message": null,
       "steps": 5,
-      "durationMs": 0.342,
-      "questions": 3,
-      "reason": "Only 3 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.353,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -275,9 +1565,9 @@
       "status": "ok",
       "message": null,
       "steps": 6,
-      "durationMs": 0.457,
-      "questions": 4,
-      "reason": "Only 4 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.466,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -285,9 +1575,9 @@
       "status": "ok",
       "message": null,
       "steps": 7,
-      "durationMs": 0.744,
-      "questions": 5,
-      "reason": null,
+      "durationMs": 0.759,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -295,9 +1585,9 @@
       "status": "ok",
       "message": null,
       "steps": 4,
-      "durationMs": 0.477,
-      "questions": 2,
-      "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
+      "durationMs": 0.526,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     },
     {
@@ -305,9 +1595,9 @@
       "status": "runtime_error",
       "message": "Execution failed: ValueError: bad",
       "steps": 11,
-      "durationMs": 0.489,
-      "questions": 5,
-      "reason": null,
+      "durationMs": 0.523,
+      "questions": 0,
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
       "truncation": null
     }
   ],
@@ -533,6 +1823,62 @@
       "name": "finally_exception",
       "traceMatches": true,
       "steps": 11,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "running_total",
+      "traceMatches": true,
+      "steps": 21,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "four_branches",
+      "traceMatches": true,
+      "steps": 42,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "constants_and_elements",
+      "traceMatches": true,
+      "steps": 16,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "repeated_arguments",
+      "traceMatches": true,
+      "steps": 35,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "early_return",
+      "traceMatches": true,
+      "steps": 22,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "same_line_loop",
+      "traceMatches": true,
+      "steps": 11,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "unicode_elements",
+      "traceMatches": true,
+      "steps": 15,
+      "mode": "all fields except duration",
+      "difference": null
+    },
+    {
+      "name": "repeated_values",
+      "traceMatches": true,
+      "steps": 20,
       "mode": "all fields except duration",
       "difference": null
     }

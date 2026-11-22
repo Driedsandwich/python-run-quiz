@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { samples } from './samples.mjs';
+import { generateQuiz as legacyQuiz } from './legacy-quiz.mjs';
+import { checkQuality } from './quality.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 await mkdir(new URL('../results/', import.meta.url), { recursive: true });
@@ -9,7 +11,7 @@ await mkdir(new URL('../fixtures/', import.meta.url), { recursive: true });
 await writeFile(new URL('../fixtures/running_sum.py', import.meta.url), samples[0].source);
 const cases = [
   { name: 'entry', file: 'fixtures/running_sum.py', flags: ['--entry', 'running_sum', '--args', '[5]'], expectedExit: 0, status: 'ok', questions: 5 },
-  { name: 'top_level', source: 'x = 1\nfor i in range(4):\n    x += i\nprint(x)', expectedExit: 0, status: 'ok', questions: 5 },
+  { name: 'top_level', source: 'x = 1\nfor i in range(4):\n    x += i\nprint(x)', expectedExit: 0, status: 'ok', questions: 3 },
   { name: 'input', source: 'input()', expectedExit: 2, status: 'unsupported_input' },
   { name: 'requests', source: 'import requests', expectedExit: 2, status: 'import_error' },
   { name: 'syntax', source: 'for:', expectedExit: 2, status: 'syntax_error' },
@@ -17,7 +19,7 @@ const cases = [
     error: 'Execution stopped: worker deadline reached.' },
   { name: 'invalid_args', file: 'fixtures/running_sum.py', flags: ['--args', '{}'], expectedExit: 1, error: '--args must be a JSON array.' },
 ];
-const results = [], oracleCases = [];
+const results = [], oracleCases = [], quality = [];
 for (const test of cases) {
   const file = test.file ?? `results/cli-${test.name}.py`;
   if (test.source) await writeFile(new URL(`../${file}`, import.meta.url), test.source);
@@ -30,9 +32,16 @@ for (const test of cases) {
   if (test.error) assert.equal(data.error, test.error);
   if (test.questions) assert.equal(data.quiz.questions.length, test.questions);
   if (data.quiz) {
+    quality.push({ name: test.name, ...checkQuality(data.quiz, data.record, test.source ?? samples[0].source) });
+    for (const q of data.quiz.questions) {
+      assert.equal(typeof q.prompt, 'string');
+      assert.ok(Number.isInteger(q.replay.start) && Number.isInteger(q.replay.end));
+      assert.ok(q.replay.start <= q.replay.end && q.replay.end < data.record.trace.length);
+    }
     oracleCases.push({ name: test.name, source: test.source ?? samples[0].source,
       entry: test.name === 'entry' ? 'running_sum' : undefined,
       args: test.name === 'entry' ? [5] : [], questions: data.quiz.questions });
+    oracleCases.push({ ...oracleCases.at(-1), name: `legacy_${test.name}`, questions: legacyQuiz(data.record).questions });
   }
   if (test.name === 'entry') await writeFile(new URL('../results/cli-entry.json', import.meta.url), executed.stdout);
   results.push({ name: test.name, command: `node ${args.map(x => x.includes(' ') || x.startsWith('[') ? `'${x}'` : x).join(' ')}`,
@@ -43,9 +52,14 @@ const cp = spawnSync('python3', ['-S', 'tests/cpython_oracle.py'], {
   cwd: root, input: JSON.stringify({ cases: oracleCases }), encoding: 'utf8', timeout: 10000,
 });
 assert.equal(cp.status, 0, cp.stderr);
-const checks = JSON.parse(cp.stdout).results.flatMap(r => r.checks);
+const oracle = JSON.parse(cp.stdout).results;
+const checks = oracle.filter(r => !r.name.startsWith('legacy_')).flatMap(r => r.checks);
+const legacyChecks = oracle.filter(r => r.name.startsWith('legacy_')).flatMap(r => r.checks);
+assert.equal(legacyChecks.length, 14, 'Retain all 14 original CLI answer regressions');
+assert.ok(legacyChecks.every(c => c.matches));
 const summary = { command: 'npm run test:cli', timestamp: new Date().toISOString(),
   passed: results.filter(r => r.passed).length, total: results.length,
+  legacyAnswerMatches: legacyChecks.filter(c => c.matches).length, legacyAnswerTotal: legacyChecks.length, quality,
   answerMatches: checks.filter(c => c.matches).length, answerTotal: checks.length, results };
 assert.equal(summary.answerMatches, summary.answerTotal);
 await writeFile(new URL('../results/cli.json', import.meta.url), JSON.stringify(summary, null, 2) + '\n');
