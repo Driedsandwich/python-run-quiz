@@ -1,0 +1,50 @@
+{
+  "command": "npm run test:browser",
+  "timestamp": "2026-11-22T01:20:35.851Z",
+  "status": "passed",
+  "chromium": "153.0.8010.0",
+  "cold": {
+    "navigationToFiveQuestionsSeconds": 2.319842713,
+    "runToFiveQuestionsSeconds": 2.2195,
+    "questions": 5,
+    "serverRequests": 12
+  },
+  "grading": {
+    "allCorrect": 5,
+    "withOneWrong": 4,
+    "replaySteps": 7
+  },
+  "cached": {
+    "navigationToFiveQuestionsSeconds": 2.247552761,
+    "runToFiveQuestionsSeconds": 2.1665,
+    "questions": 5,
+    "serverRequests": 2,
+    "pyodideAssetRequests": 1
+  },
+  "restart": {
+    "stopToReadySeconds": 1.883,
+    "stopToFiveQuestionsSeconds": 1.8913999999761582,
+    "questions": 5,
+    "stoppedRunMessage": "Execution stopped by user."
+  },
+  "hardDeadline": {
+    "stoppedSeconds": 0.15019999998807906,
+    "message": "Execution stopped: worker deadline reached.",
+    "recoveryQuestions": 5
+  },
+  "customIndexURL": {
+    "configured": true,
+    "questions": 5
+  },
+  "browserAnswers": {
+    "matched": 5,
+    "total": 5
+  },
+  "network": {
+    "requests": 53,
+    "externalRequests": 0,
+    "nonGetRequests": 0,
+    "requestsWithBody": 0
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,78 @@
+{
+  "command": "npm run test:cli",
+  "timestamp": "2026-11-22T01:19:00.900Z",
+  "passed": 7,
+  "total": 7,
+  "answerMatches": 14,
+  "answerTotal": 14,
+  "results": [
+    {
+      "name": "entry",
+      "command": "node cli.mjs quiz fixtures/running_sum.py --json --entry running_sum --args '[5]'",
+      "exitCode": 0,
+      "status": "ok",
+      "questions": 5,
+      "seconds": 2.615504183,
+      "passed": true
+    },
+    {
+      "name": "top_level",
+      "command": "node cli.mjs quiz results/cli-top_level.py --json",
+      "exitCode": 0,
+      "status": "ok",
+      "questions": 5,
+      "seconds": 2.963818647,
+      "passed": true
+    },
+    {
+      "name": "input",
+      "command": "node cli.mjs quiz results/cli-input.py --json",
+      "exitCode": 2,
+      "status": "unsupported_input",
+      "message": "Interactive input is not supported.",
+      "questions": 2,
+      "seconds": 2.6983131489999996,
+      "passed": true
+    },
+    {
+      "name": "requests",
+      "command": "node cli.mjs quiz results/cli-requests.py --json",
+      "exitCode": 2,
+      "status": "import_error",
+      "message": "Library unavailable: requests.",
+      "questions": 2,
+      "seconds": 2.7941786950000007,
+      "passed": true
+    },
+    {
+      "name": "syntax",
+      "command": "node cli.mjs quiz results/cli-syntax.py --json",
+      "exitCode": 2,
+      "status": "syntax_error",
+      "message": "Syntax error on line 1.",
+      "questions": 0,
+      "seconds": 2.4950819100000006,
+      "passed": true
+    },
+    {
+      "name": "native_deadline",
+      "command": "node cli.mjs quiz results/cli-native_deadline.py --json --hard-timeout-ms 100",
+      "exitCode": 1,
+      "status": "error",
+      "message": "Execution stopped: worker deadline reached.",
+      "questions": 0,
+      "seconds": 2.25265251,
+      "passed": true
+    },
+    {
+      "name": "invalid_args",
+      "command": "node cli.mjs quiz fixtures/running_sum.py --json --args {}",
+      "exitCode": 1,
+      "status": "error",
+      "message": "--args must be a JSON array.",
+      "questions": 0,
+      "seconds": 0.031219246999999086,
+      "passed": true
+    }
+  ]
+}

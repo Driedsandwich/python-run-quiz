@@ -1,0 +1,8 @@
+{
+  "measurement": "First environment-check clock through final artifact consistency-check clock",
+  "startedUTC": "2026-11-22T01:07:21+00:00",
+  "finishedUTC": "2026-11-22T01:23:56+00:00",
+  "elapsedSeconds": 995.0,
+  "budgetSeconds": 3000,
+  "withinBudget": true
+}

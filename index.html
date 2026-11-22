@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace quiz core — smoke test</title>
+<body>
+<h1>Trace quiz smoke test</h1>
+<p>Minimal developer test page. Python runs in a local browser worker.</p>
+<textarea id="source" rows="10" cols="65" aria-label="Python source">def running_sum(n):
+    total = 0
+    values = []
+    for i in range(n):
+        total += i
+        values.append(total)
+    return total
+</textarea>
+<p><label>Entry <input id="entry" value="running_sum"></label>
+<label>Arguments <input id="args" value="[5]"></label></p>
+<button id="run">Run</button>
+<button id="stop">Stop and restart</button>
+<p id="status" role="status">Idle</p>
+<div id="questions"></div>
+<button id="grade" hidden>Check answers</button>
+<pre id="replay"></pre>
+<script type="module" src="./demo.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+[
+  {
+    "name": "running_sum",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "0",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "6",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "[0, 1, 3, 6, 10]",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "nested_loops",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "6",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "10",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "15",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "while_loop",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "5",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "5",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "break_continue",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "4",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "5",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "4",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "recursion_factorial",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "120",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "5",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "4",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "24",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "4",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "recursion_fibonacci",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "15",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "2",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "7",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "0",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "list_mutation",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "[1, 2, 3]",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "[9, 2, 3]",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "dictionary",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "{'b': 1, 'a': 1}",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "{'b': 1}",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "strings",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "'eoo'",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "'e'",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "'w'",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "handled_exception",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "[6, -1, 3]",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "[6]",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "list_comprehension",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "8",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "5",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "4",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "dict_comprehension",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "3",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "5",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "0",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "branches",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "['negative', 'zero', 'positive']",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "nested_function",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "7",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "5",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "tuple_unpacking",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "runtime_exception",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "loop_else",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "3",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "4",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "standard_library",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "[0]",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "[0, 3, 4]",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "[]",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "step_ceiling",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "99999",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "infinite_steps",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "999",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "infinite_time",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "908",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "deep_recursion",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "32",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "32",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "input",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "missing_import",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "syntax",
+    "checks": []
+  },
+  {
+    "name": "one_line",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "empty",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "no_loop",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "mutable_history",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "long_repr",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "stdout",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "name": "finally_exception",
+    "checks": [
+      {
+        "id": "q1",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q2",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q3",
+        "computed": "2",
+        "matches": true
+      },
+      {
+        "id": "q4",
+        "computed": "1",
+        "matches": true
+      },
+      {
+        "id": "q5",
+        "computed": "1",
+        "matches": true
+      }
+    ]
+  }
+]
