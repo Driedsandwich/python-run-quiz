@@ -1,0 +1,97 @@
+
+> trace-quiz-core@1.0.0 test:ui
+> node tests/ui.mjs
+
+{
+  "command": "npm run test:ui",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "keyboard sample 1440",
+      "questions": 5,
+      "score": 3,
+      "duplicateAnswers": 0,
+      "requestsAfterStart": 0,
+      "passed": true
+    },
+    {
+      "name": "retry and edit 1440",
+      "passed": true
+    },
+    {
+      "name": "keyboard sample 390",
+      "questions": 5,
+      "score": 3,
+      "duplicateAnswers": 0,
+      "requestsAfterStart": 0,
+      "passed": true
+    },
+    {
+      "name": "retry and edit 390",
+      "passed": true
+    },
+    {
+      "name": "empty code",
+      "passed": true
+    },
+    {
+      "name": "syntax error",
+      "passed": true
+    },
+    {
+      "name": "no useful questions",
+      "passed": true
+    },
+    {
+      "name": "runtime error",
+      "passed": true
+    },
+    {
+      "name": "unsupported input",
+      "passed": true
+    },
+    {
+      "name": "execution limit",
+      "passed": true
+    },
+    {
+      "name": "stop and recover",
+      "passed": true
+    },
+    {
+      "name": "answer required",
+      "passed": true
+    },
+    {
+      "name": "pasted code with honest reduced count",
+      "passed": true
+    },
+    {
+      "name": "readable nested function names",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "entry-1440.png",
+    "replay-1440.png",
+    "results-1440.png",
+    "entry-390.png",
+    "entry-390-full.png",
+    "replay-390.png",
+    "replay-390-full.png",
+    "results-390.png",
+    "results-390-full.png"
+  ],
+  "network": {
+    "requests": 60,
+    "localRequests": 60,
+    "externalRequests": 0,
+    "nonGetRequests": 0,
+    "requestsWithBody": 0
+  },
+  "errors": [],
+  "chromium": "153.0.8010.0",
+  "assertions": 167,
+  "passed": 14,
+  "total": 14
+}

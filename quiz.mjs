@@ -77,6 +77,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     call.contextKey = key;
   }
   const facts = [], rejected = { insufficientChoices: 0, ambiguousContext: 0 };
+  const entryFacts = [];
   const nearby = (call, name, step, type) => [...(call.histories.get(name) ?? [])]
     .filter(h => h.type === type).sort((a, b) => Math.abs(a.step - step) - Math.abs(b.step - step))
     .map(h => ({ value: h.value, step: h.step, basis: h.step < step ? 'earlier_state' : 'later_state' }));
@@ -160,6 +161,18 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         }
         const rank = p => (frequency.get(p.end.locals[name].repr) === 1 ? 10 : 0) -
           Math.abs(p.iteration - (passes.length + 1) / 2) / Math.max(1, passes.length);
+        // Lower-priority replacement facts: actual body entry, after loop bindings.
+        // Use only when distinct answers would otherwise reduce the original quiz.
+        for (const pass of eligible.slice(0, 32)) {
+          const entry = own.find(s => s.step > pass.start.step && s.step < pass.end.step && s.line === loop.firstBodyLine);
+          const value = entry?.locals[name];
+          if (!readable(value)) continue;
+          const before = facts.length;
+          add('loop_start', `At the start of the ${ordinal(pass.iteration)} pass through the loop ${loopText(loop)} in ${call.label}, what was \`${name}\`?`,
+            value.repr, { step: entry.step, name, header: loop.header, iteration: pass.iteration, callId: entry.callId }, [entry.step],
+            nearby(call, name, entry.step, value.type), 40 + rank(pass), { start: pass.start.step, end: pass.end.step });
+          if (facts.length > before) entryFacts.push(facts.pop());
+        }
         for (const pass of eligible.sort((a, b) => rank(b) - rank(a)).slice(0, 32)) {
           const step = pass.end, value = step.locals[name];
           add(value.type === 'list' ? 'list_value' : 'loop_end', `At the end of the ${ordinal(pass.iteration)} pass through the loop ${loopText(loop)} in ${call.label}, what was \`${name}\`?`,
@@ -235,12 +248,28 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   // Highest-quality representative of each type first, then at most a second per type.
   // Seed only breaks equal-score ties and shuffles choices, not educational priority.
   const candidates = shuffle(facts).sort((a, b) => b.score - a.score);
-  const selected = [], kinds = new Map(), prompts = new Set();
+  const selected = [], kinds = new Map(), prompts = new Set(), answers = new Set();
+  const capacity = new Map();
+  for (const fact of candidates) capacity.set(fact.kind, (capacity.get(fact.kind) ?? 0) + 1);
+  const desired = Math.min(count, [...capacity.values()].reduce((n, size) => n + Math.min(2, size), 0));
+  const duplicateFacts = new Set();
+  const choose = fact => {
+    kinds.set(fact.kind, (kinds.get(fact.kind) ?? 0) + 1);
+    prompts.add(fact.prompt); answers.add(fact.answer); selected.push(fact);
+  };
   for (const cap of [1, 2]) for (const fact of candidates) {
     if (selected.length >= count) break;
     if ((kinds.get(fact.kind) ?? 0) >= cap || prompts.has(fact.prompt)) continue;
-    kinds.set(fact.kind, (kinds.get(fact.kind) ?? 0) + 1); prompts.add(fact.prompt); selected.push(fact);
+    if (answers.has(fact.answer)) { duplicateFacts.add(fact); continue; }
+    choose(fact);
   }
+  for (const fact of shuffle(entryFacts).sort((a, b) => b.score - a.score)) {
+    if (selected.length >= desired) break;
+    if ((kinds.get(fact.kind) ?? 0) >= 2 || prompts.has(fact.prompt)) continue;
+    if (answers.has(fact.answer)) { duplicateFacts.add(fact); continue; }
+    choose(fact);
+  }
+  rejected.duplicateAnswer = duplicateFacts.size;
   const questions = selected.map((fact, i) => {
     const { alternatives, evidenceSteps, score, ...rest } = fact;
     const choices = shuffle([fact.answer, ...alternatives.map(p => p.value)]);
@@ -250,8 +279,8 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   });
   return { schemaVersion: 1, seed, questions,
     reason: questions.length < count ? (!source ? 'Source text is required to describe the code.' :
-      `Only ${questions.length} questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.`) : null,
-    selection: { requested: count, available: facts.length, selected: questions.length, maxPerKind: 2, rejected },
+      `Only ${questions.length} questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.`) : null,
+    selection: { requested: count, available: facts.length + entryFacts.length, selected: questions.length, maxPerKind: 2, rejected },
     partialTrace: record.status !== 'ok' };
 }
 

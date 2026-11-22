@@ -47,11 +47,13 @@ export function checkQuality(quiz, record, source) {
       }
     }
   }
+  const duplicateAnswers = quiz.questions.length - new Set(quiz.questions.map(q => q.answer)).size;
+  assert.equal(duplicateAnswers, 0, 'Correct answers must not repeat across question types');
   const maxPerKind = Math.max(0, ...counts.values());
   assert.equal(internalTerms, 0, 'No internal terms in prompts or choices');
   assert.equal(trivialQuestions, 0, 'No single-use counts, constant states, or iteration bindings');
   assert.ok(maxPerKind <= 2, 'At most two questions per type');
   assert.equal(new Set(quiz.questions.map(q => q.prompt)).size, quiz.questions.length);
   if (quiz.questions.length < 5) assert.ok(quiz.reason, 'Reduced quizzes explain why');
-  return { questions: quiz.questions.length, internalTerms, trivialQuestions, maxPerKind };
+  return { questions: quiz.questions.length, internalTerms, trivialQuestions, maxPerKind, duplicateAnswers };
 }

@@ -1,6 +1,6 @@
 {
   "command": "node tests/core.mjs (via npm test)",
-  "timestamp": "2026-11-22T01:47:54.471Z",
+  "timestamp": "2026-11-22T02:17:54.682Z",
   "versions": {
     "node": "v26.13.0",
     "pyodide": "314.0.8",
@@ -13,12 +13,13 @@
   "allComparableTraceTotal": 40,
   "answerMatches": 260,
   "answerTotal": 260,
-  "assertions": 615,
+  "assertions": 616,
   "quality": {
     "cases": 40,
     "quizzes": 160,
     "questions": 260,
     "seedsPerCase": 4,
+    "duplicateAnswers": 0,
     "internalTerms": 0,
     "trivialQuestions": 0,
     "maxPerKind": 2,
@@ -29,7 +30,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_sum",
@@ -37,7 +39,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_sum",
@@ -45,7 +48,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_sum",
@@ -53,7 +57,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_loops",
@@ -61,7 +66,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_loops",
@@ -69,7 +75,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_loops",
@@ -77,7 +84,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_loops",
@@ -85,7 +93,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "while_loop",
@@ -93,7 +102,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "while_loop",
@@ -101,7 +111,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "while_loop",
@@ -109,7 +120,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "while_loop",
@@ -117,7 +129,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "break_continue",
@@ -125,7 +138,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "break_continue",
@@ -133,7 +147,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "break_continue",
@@ -141,7 +156,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "break_continue",
@@ -149,7 +165,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_factorial",
@@ -157,7 +174,8 @@
         "questions": 2,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_factorial",
@@ -165,7 +183,8 @@
         "questions": 2,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_factorial",
@@ -173,7 +192,8 @@
         "questions": 2,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_factorial",
@@ -181,7 +201,8 @@
         "questions": 2,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_fibonacci",
@@ -189,7 +210,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_fibonacci",
@@ -197,7 +219,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_fibonacci",
@@ -205,7 +228,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "recursion_fibonacci",
@@ -213,7 +237,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_mutation",
@@ -221,7 +246,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_mutation",
@@ -229,7 +255,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_mutation",
@@ -237,7 +264,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_mutation",
@@ -245,7 +273,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "dictionary",
@@ -253,7 +282,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "dictionary",
@@ -261,7 +291,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "dictionary",
@@ -269,7 +300,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "dictionary",
@@ -277,7 +309,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "strings",
@@ -285,7 +318,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "strings",
@@ -293,7 +327,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "strings",
@@ -301,7 +336,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "strings",
@@ -309,7 +345,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "handled_exception",
@@ -317,7 +354,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "handled_exception",
@@ -325,7 +363,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "handled_exception",
@@ -333,7 +372,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "handled_exception",
@@ -341,7 +381,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_comprehension",
@@ -349,7 +390,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_comprehension",
@@ -357,7 +399,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_comprehension",
@@ -365,7 +408,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "list_comprehension",
@@ -373,7 +417,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "dict_comprehension",
@@ -381,7 +426,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "dict_comprehension",
@@ -389,7 +435,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "dict_comprehension",
@@ -397,7 +444,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "dict_comprehension",
@@ -405,7 +453,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "branches",
@@ -413,7 +462,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "branches",
@@ -421,7 +471,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "branches",
@@ -429,7 +480,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "branches",
@@ -437,7 +489,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_function",
@@ -445,7 +498,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_function",
@@ -453,7 +507,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_function",
@@ -461,7 +516,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "nested_function",
@@ -469,7 +525,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "tuple_unpacking",
@@ -477,7 +534,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "tuple_unpacking",
@@ -485,7 +543,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "tuple_unpacking",
@@ -493,7 +552,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "tuple_unpacking",
@@ -501,7 +561,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "runtime_exception",
@@ -509,7 +570,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "runtime_exception",
@@ -517,7 +579,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "runtime_exception",
@@ -525,7 +588,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "runtime_exception",
@@ -533,7 +597,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "loop_else",
@@ -541,7 +606,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "loop_else",
@@ -549,7 +615,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "loop_else",
@@ -557,7 +624,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "loop_else",
@@ -565,7 +633,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "standard_library",
@@ -573,7 +642,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "standard_library",
@@ -581,7 +651,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "standard_library",
@@ -589,7 +660,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "standard_library",
@@ -597,7 +669,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "step_ceiling",
@@ -605,7 +678,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "step_ceiling",
@@ -613,7 +687,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "step_ceiling",
@@ -621,7 +696,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "step_ceiling",
@@ -629,7 +705,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_steps",
@@ -637,7 +714,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_steps",
@@ -645,7 +723,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_steps",
@@ -653,7 +732,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_steps",
@@ -661,7 +741,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_time",
@@ -669,7 +750,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_time",
@@ -677,7 +759,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_time",
@@ -685,7 +768,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "infinite_time",
@@ -693,7 +777,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "deep_recursion",
@@ -701,7 +786,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "deep_recursion",
@@ -709,7 +795,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "deep_recursion",
@@ -717,7 +804,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "deep_recursion",
@@ -725,7 +813,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "input",
@@ -733,7 +822,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "input",
@@ -741,7 +831,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "input",
@@ -749,7 +840,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "input",
@@ -757,7 +849,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "missing_import",
@@ -765,7 +858,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "missing_import",
@@ -773,7 +867,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "missing_import",
@@ -781,7 +876,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "missing_import",
@@ -789,7 +885,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "syntax",
@@ -797,7 +894,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "syntax",
@@ -805,7 +903,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "syntax",
@@ -813,7 +912,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "syntax",
@@ -821,7 +921,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "one_line",
@@ -829,7 +930,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "one_line",
@@ -837,7 +939,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "one_line",
@@ -845,7 +948,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "one_line",
@@ -853,7 +957,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "empty",
@@ -861,7 +966,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "empty",
@@ -869,7 +975,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "empty",
@@ -877,7 +984,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "empty",
@@ -885,7 +993,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "no_loop",
@@ -893,7 +1002,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "no_loop",
@@ -901,7 +1011,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "no_loop",
@@ -909,7 +1020,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "no_loop",
@@ -917,7 +1029,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "mutable_history",
@@ -925,7 +1038,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "mutable_history",
@@ -933,7 +1047,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "mutable_history",
@@ -941,7 +1056,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "mutable_history",
@@ -949,7 +1065,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "long_repr",
@@ -957,7 +1074,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "long_repr",
@@ -965,7 +1083,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "long_repr",
@@ -973,7 +1092,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "long_repr",
@@ -981,7 +1101,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "stdout",
@@ -989,7 +1110,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "stdout",
@@ -997,7 +1119,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "stdout",
@@ -1005,7 +1128,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "stdout",
@@ -1013,7 +1137,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "finally_exception",
@@ -1021,7 +1146,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "finally_exception",
@@ -1029,7 +1155,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "finally_exception",
@@ -1037,7 +1164,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "finally_exception",
@@ -1045,7 +1173,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_total",
@@ -1053,7 +1182,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_total",
@@ -1061,7 +1191,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_total",
@@ -1069,7 +1200,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "running_total",
@@ -1077,7 +1209,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "four_branches",
@@ -1085,7 +1218,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 1
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "four_branches",
@@ -1093,7 +1227,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 1
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "four_branches",
@@ -1101,7 +1236,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 1
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "four_branches",
@@ -1109,7 +1245,8 @@
         "questions": 5,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 1
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "constants_and_elements",
@@ -1117,7 +1254,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "constants_and_elements",
@@ -1125,7 +1263,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "constants_and_elements",
@@ -1133,7 +1272,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "constants_and_elements",
@@ -1141,7 +1281,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_arguments",
@@ -1149,7 +1290,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_arguments",
@@ -1157,7 +1299,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_arguments",
@@ -1165,7 +1308,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_arguments",
@@ -1173,7 +1317,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "early_return",
@@ -1181,7 +1326,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "early_return",
@@ -1189,7 +1335,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "early_return",
@@ -1197,7 +1344,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "early_return",
@@ -1205,7 +1353,8 @@
         "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "same_line_loop",
@@ -1213,7 +1362,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "same_line_loop",
@@ -1221,7 +1371,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "same_line_loop",
@@ -1229,7 +1380,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "same_line_loop",
@@ -1237,7 +1389,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "unicode_elements",
@@ -1245,7 +1398,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "unicode_elements",
@@ -1253,7 +1407,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "unicode_elements",
@@ -1261,7 +1416,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "unicode_elements",
@@ -1269,7 +1425,8 @@
         "questions": 0,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 0
+        "maxPerKind": 0,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_values",
@@ -1277,7 +1434,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_values",
@@ -1285,7 +1443,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_values",
@@ -1293,7 +1452,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       },
       {
         "name": "repeated_values",
@@ -1301,7 +1461,8 @@
         "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
-        "maxPerKind": 2
+        "maxPerKind": 2,
+        "duplicateAnswers": 0
       }
     ]
   },
@@ -1310,14 +1471,15 @@
     "list_value",
     "return_value",
     "after_loop",
+    "loop_start",
     "branch_count",
     "branch_choice"
   ],
   "largeTrace": {
     "steps": 100000,
-    "serializedRecordBytes": 24189232,
-    "recordIncludingSerializationMs": 1886.6557359999997,
-    "quizMs": 54.204097000000274
+    "serializedRecordBytes": 24189231,
+    "recordIncludingSerializationMs": 2262.4470660000006,
+    "quizMs": 55.46292800000083
   },
   "samples": [
     {
@@ -1453,9 +1615,9 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 100000,
-      "durationMs": 1394.258,
+      "durationMs": 1776.52,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
         "reason": "step_limit",
         "afterStep": 99999
@@ -1466,9 +1628,9 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 1000,
-      "durationMs": 9.577,
+      "durationMs": 9.553,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
         "reason": "step_limit",
         "afterStep": 999
@@ -1479,9 +1641,9 @@
       "status": "truncated",
       "message": "Execution stopped: time limit reached.",
       "steps": 909,
-      "durationMs": 66.221,
+      "durationMs": 64.025,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
         "reason": "time_limit",
         "afterStep": 908
@@ -1492,9 +1654,9 @@
       "status": "truncated",
       "message": "Execution stopped: call depth limit reached.",
       "steps": 67,
-      "durationMs": 1.264,
+      "durationMs": 1.26,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
         "reason": "depth_limit",
         "afterStep": 66
@@ -1505,9 +1667,9 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "steps": 4,
-      "durationMs": 0.334,
+      "durationMs": 0.348,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1515,9 +1677,9 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "steps": 4,
-      "durationMs": 1.459,
+      "durationMs": 1.467,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1525,9 +1687,9 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "steps": 0,
-      "durationMs": 0.515,
+      "durationMs": 0.514,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1537,7 +1699,7 @@
       "steps": 3,
       "durationMs": 0.242,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1545,7 +1707,7 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.188,
+      "durationMs": 0.179,
       "questions": 0,
       "reason": "Source text is required to describe the code.",
       "truncation": null
@@ -1555,9 +1717,9 @@
       "status": "ok",
       "message": null,
       "steps": 5,
-      "durationMs": 0.353,
+      "durationMs": 0.346,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1565,9 +1727,9 @@
       "status": "ok",
       "message": null,
       "steps": 6,
-      "durationMs": 0.466,
+      "durationMs": 0.445,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1575,9 +1737,9 @@
       "status": "ok",
       "message": null,
       "steps": 7,
-      "durationMs": 0.759,
+      "durationMs": 0.747,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1585,9 +1747,9 @@
       "status": "ok",
       "message": null,
       "steps": 4,
-      "durationMs": 0.526,
+      "durationMs": 0.528,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     },
     {
@@ -1595,9 +1757,9 @@
       "status": "runtime_error",
       "message": "Execution failed: ValueError: bad",
       "steps": 11,
-      "durationMs": 0.523,
+      "durationMs": 0.504,
       "questions": 0,
-      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, and each type is limited to two.",
+      "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
     }
   ],

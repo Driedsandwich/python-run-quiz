@@ -6,7 +6,8 @@
     "test": "node tests/legacy-core.mjs && node tests/core.mjs",
     "test:browser": "node tests/browser.mjs",
     "serve": "node server.mjs",
-    "test:cli": "node tests/cli.mjs"
+    "test:cli": "node tests/cli.mjs",
+    "test:ui": "node tests/ui.mjs"
   },
   "keywords": [],
   "author": "",

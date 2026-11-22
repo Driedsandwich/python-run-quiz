@@ -1,6 +1,6 @@
 {
   "command": "node tests/legacy-core.mjs (via npm test)",
-  "timestamp": "2026-11-22T01:47:46.925Z",
+  "timestamp": "2026-11-22T02:17:45.936Z",
   "versions": {
     "node": "v26.13.0",
     "pyodide": "314.0.8",
@@ -26,8 +26,8 @@
   "largeTrace": {
     "steps": 100000,
     "serializedRecordBytes": 24189232,
-    "recordIncludingSerializationMs": 1853.988002,
-    "quizMs": 52.36369900000045
+    "recordIncludingSerializationMs": 1816.095949,
+    "quizMs": 53.716077999999925
   },
   "samples": [
     {
@@ -163,7 +163,7 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 100000,
-      "durationMs": 1371.009,
+      "durationMs": 1333.976,
       "questions": 1,
       "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
       "truncation": {
@@ -176,7 +176,7 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 1000,
-      "durationMs": 9.063,
+      "durationMs": 8.832,
       "questions": 1,
       "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
       "truncation": {
@@ -189,7 +189,7 @@
       "status": "truncated",
       "message": "Execution stopped: time limit reached.",
       "steps": 909,
-      "durationMs": 70.552,
+      "durationMs": 62.872,
       "questions": 1,
       "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
       "truncation": {
@@ -202,7 +202,7 @@
       "status": "truncated",
       "message": "Execution stopped: call depth limit reached.",
       "steps": 67,
-      "durationMs": 1.225,
+      "durationMs": 1.199,
       "questions": 3,
       "reason": "Only 3 distinct questions with four choices could be supported by this trace.",
       "truncation": {
@@ -215,7 +215,7 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "steps": 4,
-      "durationMs": 0.307,
+      "durationMs": 0.304,
       "questions": 2,
       "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -225,7 +225,7 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "steps": 4,
-      "durationMs": 1.452,
+      "durationMs": 1.454,
       "questions": 2,
       "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -235,7 +235,7 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "steps": 0,
-      "durationMs": 0.521,
+      "durationMs": 0.513,
       "questions": 0,
       "reason": "Only 0 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -245,7 +245,7 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.239,
+      "durationMs": 0.237,
       "questions": 1,
       "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -255,7 +255,7 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.179,
+      "durationMs": 0.177,
       "questions": 1,
       "reason": "Only 1 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -265,7 +265,7 @@
       "status": "ok",
       "message": null,
       "steps": 5,
-      "durationMs": 0.332,
+      "durationMs": 0.329,
       "questions": 3,
       "reason": "Only 3 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -275,7 +275,7 @@
       "status": "ok",
       "message": null,
       "steps": 6,
-      "durationMs": 0.438,
+      "durationMs": 0.434,
       "questions": 4,
       "reason": "Only 4 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -285,7 +285,7 @@
       "status": "ok",
       "message": null,
       "steps": 7,
-      "durationMs": 0.731,
+      "durationMs": 0.737,
       "questions": 5,
       "reason": null,
       "truncation": null
@@ -295,7 +295,7 @@
       "status": "ok",
       "message": null,
       "steps": 4,
-      "durationMs": 0.48,
+      "durationMs": 0.478,
       "questions": 2,
       "reason": "Only 2 distinct questions with four choices could be supported by this trace.",
       "truncation": null
@@ -305,7 +305,7 @@
       "status": "runtime_error",
       "message": "Execution failed: ValueError: bad",
       "steps": 11,
-      "durationMs": 0.489,
+      "durationMs": 0.488,
       "questions": 5,
       "reason": null,
       "truncation": null

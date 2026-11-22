@@ -1,27 +1,86 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trace quiz core — smoke test</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F2F5F7">
+  <title>Trace Quiz — understand your Python</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
 <body>
-<h1>Trace quiz smoke test</h1>
-<p>Minimal developer test page. Python runs in a local browser worker.</p>
-<textarea id="source" rows="10" cols="65" aria-label="Python source">def running_sum(n):
-    total = 0
-    values = []
-    for i in range(n):
-        total += i
-        values.append(total)
-    return total
-</textarea>
-<p><label>Entry <input id="entry" value="running_sum"></label>
-<label>Arguments <input id="args" value="[5]"></label></p>
-<button id="run">Run</button>
-<button id="stop">Stop and restart</button>
-<p id="status" role="status">Idle</p>
-<div id="questions"></div>
-<button id="grade" hidden>Check answers</button>
-<pre id="replay"></pre>
-<script type="module" src="./demo.mjs"></script>
+  <a class="skip-link" href="#main">Skip to quiz</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Trace Quiz home"><span class="brand-mark" aria-hidden="true">↳</span>Trace Quiz</a>
+    <p class="header-note"><span class="local-dot" aria-hidden="true"></span>Python runs right here.</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="entry-screen" class="workspace entry-grid" aria-labelledby="entry-title">
+      <div class="entry-main">
+        <p class="eyebrow">A little code. A clearer understanding.</p>
+        <h1 id="entry-title">Quiz your<br>Python code.</h1>
+        <p class="intro">5 questions. 4 choices each.<br>Find out what your code really does.</p>
+        <form id="code-form">
+          <div class="field-heading"><label for="source">Your Python code</label><span>Include a call to your function.</span></div>
+          <textarea id="source" name="source" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste your Python code here…" aria-describedby="source-hint entry-error"></textarea>
+          <p id="source-hint" class="field-hint">Use a loop or a changing value to make a useful quiz.</p>
+          <div id="entry-error" class="error-notice" role="alert" hidden></div>
+          <button id="quiz-me" class="button primary wide" type="submit">Quiz me <span aria-hidden="true">→</span></button>
+          <p class="privacy"><span aria-hidden="true">◇</span> Free to use. No sign-up. Code and answers stay on this device.</p>
+        </form>
+        <div id="running-state" class="running-notice" hidden>
+          <p id="running-text">Running Python on this device…</p>
+          <button id="stop-running" class="button secondary" type="button">Stop running</button>
+        </div>
+      </div>
+      <aside class="entry-side" aria-label="Sample and replay preview">
+        <section class="sample-section" aria-labelledby="sample-title">
+          <div class="section-heading"><h2 id="sample-title">Start with a small example</h2><span class="language-tag">Python</span></div>
+          <div id="sample-code" class="code-window" tabindex="0" role="region" aria-label="Sample Python code"></div>
+          <button id="try-sample" class="button secondary" type="button">Try the sample <span aria-hidden="true">↗</span></button>
+          <p class="field-hint sample-hint">Loads the code and starts your quiz.</p>
+        </section>
+        <section class="replay-preview" aria-labelledby="preview-title">
+          <span class="trace-symbol" aria-hidden="true">↳</span>
+          <div><h2 id="preview-title">A wrong answer is a way in.</h2><p>Replay that moment. Follow each line.<br>See how the values change.</p></div>
+        </section>
+        <p class="quiet-note">Answers come from actually running your code.</p>
+      </aside>
+    </section>
+    <section id="quiz-screen" class="workspace" aria-labelledby="question-title" hidden>
+      <div class="quiz-topline"><div id="question-badge" class="badge"></div><ol id="progress" class="progress" aria-label="Quiz progress"></ol><button id="edit-code" class="text-button" type="button">Edit code</button></div>
+      <div class="quiz-grid">
+        <div class="question-area">
+          <p id="question-context" class="eyebrow"></p>
+          <h1 id="question-title" tabindex="-1"></h1>
+          <p id="reduced-notice" class="field-hint" hidden></p>
+          <fieldset id="answer-choices" aria-labelledby="question-title"><legend class="sr-only">Choose one answer</legend><div id="choice-list"></div></fieldset>
+          <div id="answer-feedback" class="answer-feedback" tabindex="-1" hidden></div>
+        </div>
+        <aside class="quiz-side" aria-label="Code and execution replay">
+          <section aria-labelledby="code-title"><div class="section-heading"><h2 id="code-title">Your code</h2><span id="code-location" class="language-tag">Python</span></div><div id="quiz-code" class="code-window" tabindex="0" role="region" aria-label="Python code with line numbers"></div></section>
+          <section id="replay-panel" class="replay-panel" aria-labelledby="replay-title">
+            <div class="section-heading"><h2 id="replay-title">Execution replay</h2><span id="replay-position" class="language-tag"></span></div>
+            <div id="replay-empty" class="replay-empty"><span aria-hidden="true">↳</span><p>Choose an answer first.<br>If you miss it, explore the moment here.</p></div>
+            <div id="replay-content" hidden>
+              <p id="replay-moment" class="replay-moment"></p>
+              <dl id="variables" class="variables"></dl>
+              <div id="value-trail" class="value-trail" hidden></div>
+              <div class="replay-controls"><button id="previous-step" class="button secondary" type="button">← Previous step</button><button id="next-step" class="button secondary" type="button">Next step →</button></div>
+            </div>
+          </section>
+        </aside>
+        <div class="quiz-actions"><p id="choice-hint" class="field-hint">Choose one answer, then check it.</p><button id="check-answer" class="button primary" type="button">Check answer <span aria-hidden="true">→</span></button><button id="next-question" class="button primary" type="button" hidden>Next question →</button></div>
+      </div>
+    </section>
+    <section id="result-screen" class="workspace result-grid" aria-labelledby="result-title" hidden>
+      <div class="result-main"><p class="eyebrow">Every answer tells you something.</p><h1 id="result-title" tabindex="-1">Your code, understood.</h1><p id="score" class="score"></p><p id="result-message" class="intro"></p><div class="result-actions"><button id="try-again" class="button primary" type="button">Try again <span aria-hidden="true">↻</span></button><button id="different-code" class="button secondary" type="button">Use different code</button></div><p class="privacy">Free to use. No sign-up. Code and answers stay on this device.</p></div>
+      <section class="result-review" aria-labelledby="review-title"><div class="section-heading"><h2 id="review-title">Your five moments</h2><span class="language-tag">Review</span></div><ol id="review-list"></ol></section>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Trace it. Try it. Understand it.</span><span>No uploads. Just your browser.</span></footer>
+  <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./app.mjs"></script>
 </body>
 </html>

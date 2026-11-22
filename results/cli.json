@@ -1,6 +1,6 @@
 {
   "command": "npm run test:cli",
-  "timestamp": "2026-11-22T01:48:17.475Z",
+  "timestamp": "2026-11-22T02:12:57.049Z",
   "passed": 7,
   "total": 7,
   "legacyAnswerMatches": 14,
@@ -11,35 +11,40 @@
       "questions": 5,
       "internalTerms": 0,
       "trivialQuestions": 0,
-      "maxPerKind": 2
+      "maxPerKind": 2,
+      "duplicateAnswers": 0
     },
     {
       "name": "top_level",
       "questions": 3,
       "internalTerms": 0,
       "trivialQuestions": 0,
-      "maxPerKind": 2
+      "maxPerKind": 2,
+      "duplicateAnswers": 0
     },
     {
       "name": "input",
       "questions": 0,
       "internalTerms": 0,
       "trivialQuestions": 0,
-      "maxPerKind": 0
+      "maxPerKind": 0,
+      "duplicateAnswers": 0
     },
     {
       "name": "requests",
       "questions": 0,
       "internalTerms": 0,
       "trivialQuestions": 0,
-      "maxPerKind": 0
+      "maxPerKind": 0,
+      "duplicateAnswers": 0
     },
     {
       "name": "syntax",
       "questions": 0,
       "internalTerms": 0,
       "trivialQuestions": 0,
-      "maxPerKind": 0
+      "maxPerKind": 0,
+      "duplicateAnswers": 0
     }
   ],
   "answerMatches": 8,
@@ -51,7 +56,7 @@
       "exitCode": 0,
       "status": "ok",
       "questions": 5,
-      "seconds": 2.894866339,
+      "seconds": 2.524145792,
       "passed": true
     },
     {
@@ -60,7 +65,7 @@
       "exitCode": 0,
       "status": "ok",
       "questions": 3,
-      "seconds": 2.8454753069999996,
+      "seconds": 2.8035928679999995,
       "passed": true
     },
     {
@@ -70,7 +75,7 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "questions": 0,
-      "seconds": 2.7731882690000003,
+      "seconds": 2.918201083000001,
       "passed": true
     },
     {
@@ -80,7 +85,7 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "questions": 0,
-      "seconds": 2.7962529620000005,
+      "seconds": 2.819189107,
       "passed": true
     },
     {
@@ -90,7 +95,7 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "questions": 0,
-      "seconds": 2.7072640490000013,
+      "seconds": 2.5962654509999994,
       "passed": true
     },
     {
@@ -100,7 +105,7 @@
       "status": "error",
       "message": "Execution stopped: worker deadline reached.",
       "questions": 0,
-      "seconds": 2.4346861249999985,
+      "seconds": 2.971131977000001,
       "passed": true
     },
     {
@@ -110,7 +115,7 @@
       "status": "error",
       "message": "--args must be a JSON array.",
       "questions": 0,
-      "seconds": 0.03429379300000073,
+      "seconds": 0.03741198900000017,
       "passed": true
     }
   ]

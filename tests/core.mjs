@@ -108,7 +108,7 @@ const summary = {
   sampleTraceMatches: sampleComparisons.filter(c => c.traceMatches).length, sampleTraceTotal: samples.length,
   allComparableTraceMatches: comparisons.filter(c => c.traceMatches).length, allComparableTraceTotal: comparisons.length,
   answerMatches: matchedAnswers, answerTotal: totalAnswers, assertions,
-  quality: { cases: results.length, quizzes: quality.length, questions: quality.reduce((n, r) => n + r.questions, 0), seedsPerCase: 4, internalTerms: quality.reduce((n, r) => n + r.internalTerms, 0), trivialQuestions: quality.reduce((n, r) => n + r.trivialQuestions, 0), maxPerKind: Math.max(...quality.map(r => r.maxPerKind)), results: quality },
+  quality: { cases: results.length, quizzes: quality.length, questions: quality.reduce((n, r) => n + r.questions, 0), seedsPerCase: 4, duplicateAnswers: quality.reduce((n, r) => n + r.duplicateAnswers, 0), internalTerms: quality.reduce((n, r) => n + r.internalTerms, 0), trivialQuestions: quality.reduce((n, r) => n + r.trivialQuestions, 0), maxPerKind: Math.max(...quality.map(r => r.maxPerKind)), results: quality },
   kinds: [...new Set(results.flatMap(x => x.quiz.questions.map(q => q.kind)))],
   largeTrace: (() => { const x = results.find(r => r.sample.name === 'step_ceiling'); return {
     steps: x.record.trace.length, serializedRecordBytes: Buffer.byteLength(JSON.stringify(x.record)),

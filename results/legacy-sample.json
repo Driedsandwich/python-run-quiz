@@ -773,7 +773,7 @@
     "stats": {
       "steps": 24,
       "calls": 2,
-      "durationMs": 9.487
+      "durationMs": 8.925
     }
   },
   "quiz": {
@@ -930,6 +930,6 @@
     "reason": null,
     "partialTrace": false
   },
-  "recordWallMs": 12.035890000000109,
-  "quizWallMs": 2.8696429999999964
+  "recordWallMs": 11.60239300000012,
+  "quizWallMs": 2.9605289999999513
 }

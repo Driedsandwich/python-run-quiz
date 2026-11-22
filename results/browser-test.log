@@ -1,0 +1,66 @@
+
+> trace-quiz-core@1.0.0 test:browser
+> node tests/browser.mjs
+
+{
+  "command": "npm run test:browser",
+  "timestamp": "2026-11-22T02:12:41.772Z",
+  "status": "passed",
+  "chromium": "153.0.8010.0",
+  "cold": {
+    "navigationToFiveQuestionsSeconds": 2.7701288030000004,
+    "runToFiveQuestionsSeconds": 2.608300000011921,
+    "questions": 5,
+    "serverRequests": 12
+  },
+  "quality": {
+    "questions": 5,
+    "internalTerms": 0,
+    "trivialQuestions": 0,
+    "maxPerKind": 2,
+    "duplicateAnswers": 0
+  },
+  "renderedChoices": 20,
+  "grading": {
+    "allCorrect": 5,
+    "withOneWrong": 4,
+    "replaySteps": 4
+  },
+  "cached": {
+    "navigationToFiveQuestionsSeconds": 2.8672436160000006,
+    "runToFiveQuestionsSeconds": 2.781699999988079,
+    "questions": 5,
+    "serverRequests": 2,
+    "pyodideAssetRequests": 1
+  },
+  "restart": {
+    "stopToReadySeconds": 2.272,
+    "stopToFiveQuestionsSeconds": 2.293199999988079,
+    "questions": 5,
+    "stoppedRunMessage": "Execution stopped by user."
+  },
+  "hardDeadline": {
+    "stoppedSeconds": 0.15089999997615813,
+    "message": "Execution stopped: worker deadline reached.",
+    "recoveryQuestions": 5
+  },
+  "reducedQuiz": {
+    "questions": 0,
+    "reasonDisplayed": true
+  },
+  "customIndexURL": {
+    "configured": true,
+    "questions": 5
+  },
+  "browserAnswers": {
+    "matched": 5,
+    "total": 5
+  },
+  "network": {
+    "requests": 53,
+    "externalRequests": 0,
+    "nonGetRequests": 0,
+    "requestsWithBody": 0
+  },
+  "pageErrors": []
+}

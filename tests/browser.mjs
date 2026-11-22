@@ -26,7 +26,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   const sample = samples[0];
   const coldStart = performance.now();
-  await page.goto(origin);
+  await page.goto(origin + '/smoke.html');
   await page.waitForFunction(() => Boolean(window.harness));
   const cold = await page.evaluate(payload => window.harness.run(payload), sample);
   summary.cold = { navigationToFiveQuestionsSeconds: (performance.now() - coldStart) / 1000,

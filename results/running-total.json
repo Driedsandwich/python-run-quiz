@@ -666,7 +666,7 @@
     "stats": {
       "steps": 21,
       "calls": 2,
-      "durationMs": 1.043
+      "durationMs": 1.022
     }
   },
   "before": {
@@ -844,18 +844,18 @@
           "end": 14
         },
         "choices": [
-          "2",
           "12",
+          "3",
           "-1",
-          "3"
+          "2"
         ],
         "options": [
-          "2",
           "12",
+          "3",
           "-1",
-          "3"
+          "2"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "distractors": [
           {
             "value": "3",
@@ -895,18 +895,18 @@
           "end": 20
         },
         "choices": [
-          "3",
-          "2",
           "-1",
-          "12"
+          "12",
+          "3",
+          "2"
         ],
         "options": [
-          "3",
-          "2",
           "-1",
-          "12"
+          "12",
+          "3",
+          "2"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "distractors": [
           {
             "value": "2",
@@ -935,112 +935,6 @@
       },
       {
         "id": "q3",
-        "kind": "branch_count",
-        "prompt": "How many times did the line `total -= 1` (line 7) run?",
-        "answer": "2",
-        "target": {
-          "line": 7
-        },
-        "replay": {
-          "start": 10,
-          "end": 16
-        },
-        "choices": [
-          "4",
-          "2",
-          "3",
-          "1"
-        ],
-        "options": [
-          "4",
-          "2",
-          "3",
-          "1"
-        ],
-        "correctIndex": 1,
-        "distractors": [
-          {
-            "value": "1",
-            "basis": "count_offset",
-            "offset": -1
-          },
-          {
-            "value": "3",
-            "basis": "count_offset",
-            "offset": 1
-          },
-          {
-            "value": "4",
-            "line": 4,
-            "basis": "observed_count"
-          }
-        ],
-        "evidence": {
-          "steps": [
-            7,
-            13
-          ],
-          "lines": [
-            7
-          ]
-        }
-      },
-      {
-        "id": "q4",
-        "kind": "after_loop",
-        "prompt": "After the loop `for i, x in enumerate(xs)` finished in `running_total`, what was `total`?",
-        "answer": "12",
-        "target": {
-          "step": 18,
-          "name": "total",
-          "header": 3,
-          "callId": 2
-        },
-        "replay": {
-          "start": 14,
-          "end": 18
-        },
-        "choices": [
-          "2",
-          "-1",
-          "12",
-          "3"
-        ],
-        "options": [
-          "2",
-          "-1",
-          "12",
-          "3"
-        ],
-        "correctIndex": 2,
-        "distractors": [
-          {
-            "value": "2",
-            "step": 14,
-            "basis": "earlier_state"
-          },
-          {
-            "value": "3",
-            "step": 11,
-            "basis": "earlier_state"
-          },
-          {
-            "value": "-1",
-            "step": 8,
-            "basis": "earlier_state"
-          }
-        ],
-        "evidence": {
-          "steps": [
-            18
-          ],
-          "lines": [
-            8
-          ]
-        }
-      },
-      {
-        "id": "q5",
         "kind": "loop_end",
         "prompt": "At the end of the 2nd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`?",
         "answer": "3",
@@ -1058,16 +952,16 @@
         "choices": [
           "-1",
           "0",
-          "2",
-          "3"
+          "3",
+          "2"
         ],
         "options": [
           "-1",
           "0",
-          "2",
-          "3"
+          "3",
+          "2"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "distractors": [
           {
             "value": "-1",
@@ -1093,17 +987,128 @@
             3
           ]
         }
+      },
+      {
+        "id": "q4",
+        "kind": "loop_start",
+        "prompt": "At the start of the 2nd pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`?",
+        "answer": "-1",
+        "target": {
+          "step": 9,
+          "name": "total",
+          "header": 3,
+          "iteration": 2,
+          "callId": 2
+        },
+        "replay": {
+          "start": 8,
+          "end": 11
+        },
+        "choices": [
+          "3",
+          "2",
+          "0",
+          "-1"
+        ],
+        "options": [
+          "3",
+          "2",
+          "0",
+          "-1"
+        ],
+        "correctIndex": 3,
+        "distractors": [
+          {
+            "value": "3",
+            "step": 11,
+            "basis": "later_state"
+          },
+          {
+            "value": "0",
+            "step": 5,
+            "basis": "earlier_state"
+          },
+          {
+            "value": "2",
+            "step": 14,
+            "basis": "later_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            9
+          ],
+          "lines": [
+            4
+          ]
+        }
+      },
+      {
+        "id": "q5",
+        "kind": "loop_start",
+        "prompt": "At the start of the 1st pass through the loop `for i, x in enumerate(xs)` in `running_total`, what was `total`?",
+        "answer": "0",
+        "target": {
+          "step": 6,
+          "name": "total",
+          "header": 3,
+          "iteration": 1,
+          "callId": 2
+        },
+        "replay": {
+          "start": 5,
+          "end": 8
+        },
+        "choices": [
+          "-1",
+          "2",
+          "3",
+          "0"
+        ],
+        "options": [
+          "-1",
+          "2",
+          "3",
+          "0"
+        ],
+        "correctIndex": 3,
+        "distractors": [
+          {
+            "value": "-1",
+            "step": 8,
+            "basis": "later_state"
+          },
+          {
+            "value": "3",
+            "step": 11,
+            "basis": "later_state"
+          },
+          {
+            "value": "2",
+            "step": 14,
+            "basis": "later_state"
+          }
+        ],
+        "evidence": {
+          "steps": [
+            6
+          ],
+          "lines": [
+            4
+          ]
+        }
       }
     ],
     "reason": null,
     "selection": {
       "requested": 5,
-      "available": 8,
+      "available": 12,
       "selected": 5,
       "maxPerKind": 2,
       "rejected": {
         "insufficientChoices": 4,
-        "ambiguousContext": 0
+        "ambiguousContext": 0,
+        "duplicateAnswer": 4
       }
     },
     "partialTrace": false

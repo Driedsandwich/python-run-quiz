@@ -1,0 +1,27 @@
+{
+  "command": "PORT=0 npm run serve",
+  "origin": "http://127.0.0.1:34655",
+  "priorAttempts": "4173 and 4183 were already in use (EADDRINUSE). Existing processes were not changed. PORT=0 selected a free port.",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html"
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "contentType": "text/css"
+    },
+    {
+      "path": "/assets/fonts/DejaVuSans.ttf",
+      "status": 200,
+      "contentType": "font/ttf"
+    },
+    {
+      "path": "/node_modules/pyodide/pyodide.asm.wasm",
+      "status": 200,
+      "contentType": "application/wasm"
+    }
+  ]
+}

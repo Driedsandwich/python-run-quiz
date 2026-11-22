@@ -113,6 +113,12 @@ def answer(question, recorded, source=""):
                 finished += 1
         assert own[-1]["line"] == loop["header"]
         assert finished == target["iteration"], (finished, target)
+    elif kind == "loop_start":
+        loop = next(x for x in recorded["structure"]["loops"] if x["header"] == target["header"])
+        left, right = passes(recorded, target["header"], target["callId"])[target["iteration"] - 1]
+        body = next(s for s in trace[left + 1:right] if s["event"] == "line"
+                    and s["callId"] == target["callId"] and s["line"] == loop["firstBodyLine"])
+        assert event["step"] == body["step"], "Value must be from the actual body entry"
     elif kind == "after_loop":
         loop = next(x for x in recorded["structure"]["loops"] if x["header"] == target["header"])
         own = [s for s in trace[:target["step"]] if s["event"] == "line" and s["callId"] == target["callId"]]

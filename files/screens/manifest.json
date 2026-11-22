@@ -1,0 +1,47 @@
+[
+  {
+    "file": "files/screens/entry-1440.png",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "file": "files/screens/replay-1440.png",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "file": "files/screens/results-1440.png",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "file": "files/screens/entry-390.png",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "files/screens/entry-390-full.png",
+    "width": 390,
+    "height": 1376
+  },
+  {
+    "file": "files/screens/replay-390.png",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "files/screens/replay-390-full.png",
+    "width": 390,
+    "height": 1482
+  },
+  {
+    "file": "files/screens/results-390.png",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "files/screens/results-390-full.png",
+    "width": 390,
+    "height": 1191
+  }
+]
