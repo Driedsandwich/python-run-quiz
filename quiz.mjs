@@ -76,7 +76,8 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     contexts.set(key, (contexts.get(key) ?? 0) + 1);
     call.contextKey = key;
   }
-  const facts = [], rejected = { insufficientChoices: 0, ambiguousContext: 0 };
+  const facts = [], redundant = new Set();
+  const rejected = { insufficientChoices: 0, ambiguousContext: 0 };
   const entryFacts = [];
   const nearby = (call, name, step, type) => [...(call.histories.get(name) ?? [])]
     .filter(h => h.type === type).sort((a, b) => Math.abs(a.step - step) - Math.abs(b.step - step))
@@ -87,8 +88,10 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     for (const item of pool) if (item.value !== answer && !distinct.has(item.value)) distinct.set(item.value, item);
     const alternatives = [...distinct.values()];
     if (alternatives.length < 3) { rejected.insufficientChoices++; return; }
-    facts.push({ kind, prompt, answer, target, evidenceSteps, alternatives: alternatives.slice(0, 3), score,
-      replay: replay ?? { start: Math.max(0, evidenceSteps[0] - 1), end: Math.min(trace.length - 1, evidenceSteps.at(-1) + 1) } });
+    const fact = { kind, prompt, answer, target, evidenceSteps, alternatives: alternatives.slice(0, 3), score,
+      replay: replay ?? { start: Math.max(0, evidenceSteps[0] - 1), end: Math.min(trace.length - 1, evidenceSteps.at(-1) + 1) } };
+    facts.push(fact);
+    return fact;
   };
   // Only repeated executable statements inside branches: never loop tests, definitions,
   // initializers, or one-time lines. Counts concern exactly the recorded portion.
@@ -117,6 +120,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     const changed = name => !bindings.has(name) && new Set((call.histories.get(name) ?? []).map(h => h.value)).size > 1;
     const own = call.lines;
     const completed = [];
+    const afterLoopFacts = [];
     for (const loop of outerLoops) {
       if (loop.firstBodyLine === loop.header || !/^(for|while)\b.*:\s*(#.*)?$/.test(code(loop.header))) continue;
       let entered = false, start = null, iteration = 0;
@@ -138,10 +142,11 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
               for (const [name, value] of Object.entries(step.locals)) {
                 if (!readable(value) || !changed(name) || !passes.some(p =>
                   p.start.locals[name]?.repr !== p.end.locals[name]?.repr)) continue;
-                add('after_loop', `After the loop ${loopText(loop)} finished in ${call.label}, what was \`${name}\`?`,
+                const fact = add('after_loop', `After the loop ${loopText(loop)} finished in ${call.label}, what was \`${name}\`?`,
                   value.repr, { step: step.step, name, header: loop.header, callId: step.callId }, [step.step],
                   nearby(call, name, step.step, value.type), 55,
                   { start: last.start.step, end: step.step });
+                if (fact) afterLoopFacts.push(fact);
               }
             }
           }
@@ -242,12 +247,19 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         if (otherReturns[position + distance]) pool.push(otherReturns[position + distance]);
       }
       if (returnedName && !changed(returnedName) && pool.every(p => p.value === value.repr)) continue;
-      add('return_value', functionOccurrences.get(step.functionId) === 1 ? `What value did ${call.label} return?` : `For ${call.label}, what value was returned?`, value.repr, { step: step.step }, [step.step], pool, 85);
+      const returned = add('return_value', functionOccurrences.get(step.functionId) === 1 ? `What value did ${call.label} return?` : `For ${call.label}, what value was returned?`, value.repr, { step: step.step }, [step.step], pool, 85);
+      if (returned && returnedName) {
+        // A direct return reads the local from the line snapshot without changing it.
+        for (const fact of afterLoopFacts) {
+          if (fact.target.step === step.step - 1 && fact.target.name === returnedName && fact.answer === returned.answer)
+            redundant.add(fact);
+        }
+      }
     }
   }
   // Highest-quality representative of each type first, then at most a second per type.
   // Seed only breaks equal-score ties and shuffles choices, not educational priority.
-  const candidates = shuffle(facts).sort((a, b) => b.score - a.score);
+  const candidates = shuffle(facts).filter(fact => !redundant.has(fact)).sort((a, b) => b.score - a.score);
   const selected = [], kinds = new Map(), prompts = new Set(), answers = new Set();
   const capacity = new Map();
   for (const fact of candidates) capacity.set(fact.kind, (capacity.get(fact.kind) ?? 0) + 1);
@@ -270,6 +282,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     choose(fact);
   }
   rejected.duplicateAnswer = duplicateFacts.size;
+  rejected.sameObservation = redundant.size;
   const questions = selected.map((fact, i) => {
     const { alternatives, evidenceSteps, score, ...rest } = fact;
     const choices = shuffle([fact.answer, ...alternatives.map(p => p.value)]);
@@ -280,7 +293,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   return { schemaVersion: 1, seed, questions,
     reason: questions.length < count ? (!source ? 'Source text is required to describe the code.' :
       `Only ${questions.length} questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.`) : null,
-    selection: { requested: count, available: facts.length + entryFacts.length, selected: questions.length, maxPerKind: 2, rejected },
+    selection: { requested: count, available: candidates.length + entryFacts.length, selected: questions.length, maxPerKind: 2, rejected },
     partialTrace: record.status !== 'ok' };
 }
 

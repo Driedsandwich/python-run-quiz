@@ -666,7 +666,7 @@
     "stats": {
       "steps": 21,
       "calls": 2,
-      "durationMs": 1.022
+      "durationMs": 0.817
     }
   },
   "before": {
@@ -1102,13 +1102,14 @@
     "reason": null,
     "selection": {
       "requested": 5,
-      "available": 12,
+      "available": 11,
       "selected": 5,
       "maxPerKind": 2,
       "rejected": {
         "insufficientChoices": 4,
         "ambiguousContext": 0,
-        "duplicateAnswer": 4
+        "duplicateAnswer": 3,
+        "sameObservation": 1
       }
     },
     "partialTrace": false

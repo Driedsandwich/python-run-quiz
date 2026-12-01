@@ -2,6 +2,7 @@ import { QuizWorkerClient } from './client.mjs';
 import { gradeQuiz } from './quiz.mjs';
 
 const $ = id => document.getElementById(id);
+document.title = `${$('brand-name').textContent} — ${document.title}`;
 const client = new QuizWorkerClient();
 const sample = `def running_total(xs):
     total = 0

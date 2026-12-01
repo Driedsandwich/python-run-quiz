@@ -56,6 +56,11 @@ for (const sample of [...samples, ...edgeCases, ...qualitySamples]) {
 }
 const example = results.find(r => r.sample.name === 'running_total');
 check(example.quiz.questions.length === 5, 'running_total has five useful questions');
+for (const quiz of example.quizzes) {
+  const finalTotal = quiz.questions.filter(q => q.answer === '12');
+  check(finalTotal.length === 1 && finalTotal[0].kind === 'return_value', 'Ask about the sample’s final total once');
+  check(quiz.selection.rejected.sameObservation === 1, 'The after-loop snapshot reads the same total as the direct return');
+}
 check(example.quiz.questions.filter(q => q.kind === 'loop_end').every(q => [2, 3].includes(q.target.iteration)), 'Use distinctive central passes');
 check(results.find(r => r.sample.name === 'four_branches').quiz.questions.some(q => q.kind === 'branch_choice'), 'Four observed branches support a branch question');
 check(results.find(r => r.sample.name === 'constants_and_elements').quiz.questions.length === 0, 'Constant / element-only code has no questions');

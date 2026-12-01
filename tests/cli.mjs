@@ -18,6 +18,10 @@ const cases = [
   { name: 'native_deadline', source: 'import time\ntime.sleep(60)', flags: ['--hard-timeout-ms', '100'], expectedExit: 1,
     error: 'Execution stopped: worker deadline reached.' },
   { name: 'invalid_args', file: 'fixtures/running_sum.py', flags: ['--args', '{}'], expectedExit: 1, error: '--args must be a JSON array.' },
+  { name: 'json_stdin', file: '-', input: { source: 'def twice(x):\n    print(x * 2)', entry: 'twice', args: [4] },
+    expectedExit: 0, status: 'ok', questions: 0, stdout: '8\n' },
+  { name: 'invalid_json_stdin', file: '-', input: { source: 42 }, expectedExit: 1,
+    error: 'Expected a JSON object with a source string and an optional entry string.' },
 ];
 const results = [], oracleCases = [], quality = [];
 for (const test of cases) {
@@ -25,13 +29,15 @@ for (const test of cases) {
   if (test.source) await writeFile(new URL(`../${file}`, import.meta.url), test.source);
   const args = ['cli.mjs', 'quiz', file, '--json', ...(test.flags ?? [])];
   const started = performance.now();
-  const executed = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', timeout: 20000, maxBuffer: 4 * 1024 * 1024 });
+  const executed = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', timeout: 20000, maxBuffer: 4 * 1024 * 1024,
+    input: test.input === undefined ? undefined : JSON.stringify(test.input) });
   assert.equal(executed.status, test.expectedExit, `${test.name}: ${executed.stderr || executed.error}`);
   const data = JSON.parse(executed.stdout);
   if (test.status) assert.equal(data.record.status, test.status);
   if (test.error) assert.equal(data.error, test.error);
-  if (test.questions) assert.equal(data.quiz.questions.length, test.questions);
-  if (data.quiz) {
+  if (test.questions !== undefined) assert.equal(data.quiz.questions.length, test.questions);
+  if (test.stdout !== undefined) assert.equal(data.record.stdout, test.stdout);
+  if (data.quiz && test.input === undefined) {
     quality.push({ name: test.name, ...checkQuality(data.quiz, data.record, test.source ?? samples[0].source) });
     for (const q of data.quiz.questions) {
       assert.equal(typeof q.prompt, 'string');

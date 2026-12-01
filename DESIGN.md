@@ -1,4 +1,4 @@
-# Trace Quiz — design before implementation
+# Design before implementation
 
 ## 1. Structure and intent
 

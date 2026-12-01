@@ -1,9 +1,10 @@
 /** Shared Pyodide bootstrap. recorderSource is the exact recorder.py file. */
 export async function createRecorder({ recorderSource, indexURL } = {}) {
-  const base = indexURL ? new URL(indexURL, import.meta.url).href : new URL('./node_modules/pyodide/', import.meta.url).href;
+  const node = typeof process !== 'undefined' && Boolean(process.versions?.node);
+  const defaultIndex = node ? './node_modules/pyodide/' : './vendor/pyodide/';
+  const base = new URL(indexURL || defaultIndex, import.meta.url).href;
   const directory = base.endsWith('/') ? base : `${base}/`;
   const { loadPyodide } = await import(`${directory}pyodide.mjs`);
-  const node = typeof process !== 'undefined' && Boolean(process.versions?.node);
   const runtime = await loadPyodide({
     indexURL: node && directory.startsWith('file:') ? new URL(directory).pathname : directory,
     stdout: () => {}, stderr: () => {},

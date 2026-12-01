@@ -60,7 +60,7 @@ try {
   summary.cached = { navigationToFiveQuestionsSeconds: (performance.now() - warmStart) / 1000,
     runToFiveQuestionsSeconds: warm.elapsedMs / 1000, questions: warm.quiz.questions.length,
     serverRequests: requests.length - requestBoundary,
-    pyodideAssetRequests: requests.slice(requestBoundary).filter(r => r.url.includes('/node_modules/pyodide/')).length };
+    pyodideAssetRequests: requests.slice(requestBoundary).filter(r => r.url.includes('/vendor/pyodide/')).length };
   assert.deepEqual(cold.quiz, warm.quiz);
 
   summary.restart = await page.evaluate(async payload => {
@@ -102,7 +102,7 @@ try {
   summary.customIndexURL = await page.evaluate(async payload => {
     window.harness.client.stop();
     const { QuizWorkerClient } = await import('./client.mjs');
-    const indexURL = `${location.origin}/node_modules/pyodide/`;
+    const indexURL = new URL('./vendor/pyodide/', location.href).href;
     const configured = new QuizWorkerClient({ indexURL });
     try {
       const result = await configured.run(payload);

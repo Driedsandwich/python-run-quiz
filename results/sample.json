@@ -773,7 +773,7 @@
     "stats": {
       "steps": 24,
       "calls": 2,
-      "durationMs": 14.105
+      "durationMs": 1.499
     }
   },
   "quiz": {
@@ -1054,13 +1054,14 @@
     "reason": null,
     "selection": {
       "requested": 5,
-      "available": 21,
+      "available": 20,
       "selected": 5,
       "maxPerKind": 2,
       "rejected": {
         "insufficientChoices": 0,
         "ambiguousContext": 0,
-        "duplicateAnswer": 0
+        "duplicateAnswer": 0,
+        "sameObservation": 1
       }
     },
     "partialTrace": false
@@ -1344,13 +1345,14 @@
       "reason": null,
       "selection": {
         "requested": 5,
-        "available": 21,
+        "available": 20,
         "selected": 5,
         "maxPerKind": 2,
         "rejected": {
           "insufficientChoices": 0,
           "ambiguousContext": 0,
-          "duplicateAnswer": 0
+          "duplicateAnswer": 0,
+          "sameObservation": 1
         }
       },
       "partialTrace": false
@@ -1633,13 +1635,14 @@
       "reason": null,
       "selection": {
         "requested": 5,
-        "available": 21,
+        "available": 20,
         "selected": 5,
         "maxPerKind": 2,
         "rejected": {
           "insufficientChoices": 0,
           "ambiguousContext": 0,
-          "duplicateAnswer": 0
+          "duplicateAnswer": 0,
+          "sameObservation": 1
         }
       },
       "partialTrace": false
@@ -1922,13 +1925,14 @@
       "reason": null,
       "selection": {
         "requested": 5,
-        "available": 21,
+        "available": 20,
         "selected": 5,
         "maxPerKind": 2,
         "rejected": {
           "insufficientChoices": 0,
           "ambiguousContext": 0,
-          "duplicateAnswer": 0
+          "duplicateAnswer": 0,
+          "sameObservation": 1
         }
       },
       "partialTrace": false
@@ -2211,18 +2215,19 @@
       "reason": null,
       "selection": {
         "requested": 5,
-        "available": 21,
+        "available": 20,
         "selected": 5,
         "maxPerKind": 2,
         "rejected": {
           "insufficientChoices": 0,
           "ambiguousContext": 0,
-          "duplicateAnswer": 0
+          "duplicateAnswer": 0,
+          "sameObservation": 1
         }
       },
       "partialTrace": false
     }
   ],
-  "recordWallMs": 17.53810999999996,
-  "quizWallMs": 6.109530000000177
+  "recordWallMs": 3.0742499999998927,
+  "quizWallMs": 2.668124999999918
 }

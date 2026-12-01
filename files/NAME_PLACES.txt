@@ -1,0 +1,33 @@
+Current product-name locations
+
+index.html:15 — the visible brand and the home link's accessible name.
+README.md:1 — public README heading.
+package.json:2 — npm package name, in slug form.
+package-lock.json:2 — lockfile name, in slug form.
+package-lock.json:8 — root package name, in slug form.
+
+The browser's title uses the brand above. It combines index.html:8
+with the visible brand at app.mjs:5, so there is no extra name literal.
+
+Archived text containing the npm name
+
+results/baseline-test.log:2
+results/browser-test.log:2
+results/cli-test.log:2
+results/final-test.log:2
+results/ui-test.log:2
+
+Archived screenshots to check or regenerate when changing the name
+
+files/screens/entry-1440.png
+files/screens/entry-390-full.png
+files/screens/entry-390.png
+files/screens/replay-1440.png
+files/screens/replay-390-full.png
+files/screens/replay-390.png
+files/screens/results-1440.png
+files/screens/results-390-full.png
+files/screens/results-390.png
+results/smoke.png
+
+The generated patch also contains the source text and its former locations.

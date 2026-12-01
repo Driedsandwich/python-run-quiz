@@ -1,23 +1,23 @@
 {
   "command": "node tests/core.mjs (via npm test)",
-  "timestamp": "2026-11-22T02:17:54.682Z",
+  "timestamp": "2026-12-01T03:25:55.745Z",
   "versions": {
-    "node": "v26.13.0",
+    "node": "v22.22.3",
     "pyodide": "314.0.8",
     "pyodidePython": "3.14.2",
-    "cpython": "3.14.4"
+    "cpython": "3.15.2"
   },
   "sampleTraceMatches": 18,
   "sampleTraceTotal": 18,
   "allComparableTraceMatches": 40,
   "allComparableTraceTotal": 40,
-  "answerMatches": 260,
-  "answerTotal": 260,
-  "assertions": 616,
+  "answerMatches": 228,
+  "answerTotal": 228,
+  "assertions": 576,
   "quality": {
     "cases": 40,
     "quizzes": 160,
-    "questions": 260,
+    "questions": 228,
     "seedsPerCase": 4,
     "duplicateAnswers": 0,
     "internalTerms": 0,
@@ -63,7 +63,7 @@
       {
         "name": "nested_loops",
         "seed": 197,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -72,7 +72,7 @@
       {
         "name": "nested_loops",
         "seed": 1,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -81,7 +81,7 @@
       {
         "name": "nested_loops",
         "seed": 17,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -90,7 +90,7 @@
       {
         "name": "nested_loops",
         "seed": 999,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -99,7 +99,7 @@
       {
         "name": "while_loop",
         "seed": 197,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -108,7 +108,7 @@
       {
         "name": "while_loop",
         "seed": 1,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -117,7 +117,7 @@
       {
         "name": "while_loop",
         "seed": 17,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -126,7 +126,7 @@
       {
         "name": "while_loop",
         "seed": 999,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -279,7 +279,7 @@
       {
         "name": "dictionary",
         "seed": 197,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -288,7 +288,7 @@
       {
         "name": "dictionary",
         "seed": 1,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -297,7 +297,7 @@
       {
         "name": "dictionary",
         "seed": 17,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -306,7 +306,7 @@
       {
         "name": "dictionary",
         "seed": 999,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -315,7 +315,7 @@
       {
         "name": "strings",
         "seed": 197,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -324,7 +324,7 @@
       {
         "name": "strings",
         "seed": 1,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -333,7 +333,7 @@
       {
         "name": "strings",
         "seed": 17,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -342,7 +342,7 @@
       {
         "name": "strings",
         "seed": 999,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -351,7 +351,7 @@
       {
         "name": "handled_exception",
         "seed": 197,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -360,7 +360,7 @@
       {
         "name": "handled_exception",
         "seed": 1,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -369,7 +369,7 @@
       {
         "name": "handled_exception",
         "seed": 17,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -378,7 +378,7 @@
       {
         "name": "handled_exception",
         "seed": 999,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -459,7 +459,7 @@
       {
         "name": "branches",
         "seed": 197,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -468,7 +468,7 @@
       {
         "name": "branches",
         "seed": 1,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -477,7 +477,7 @@
       {
         "name": "branches",
         "seed": 17,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -486,7 +486,7 @@
       {
         "name": "branches",
         "seed": 999,
-        "questions": 5,
+        "questions": 4,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -639,7 +639,7 @@
       {
         "name": "standard_library",
         "seed": 197,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -648,7 +648,7 @@
       {
         "name": "standard_library",
         "seed": 1,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -657,7 +657,7 @@
       {
         "name": "standard_library",
         "seed": 17,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -666,7 +666,7 @@
       {
         "name": "standard_library",
         "seed": 999,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -1431,7 +1431,7 @@
       {
         "name": "repeated_values",
         "seed": 197,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -1440,7 +1440,7 @@
       {
         "name": "repeated_values",
         "seed": 1,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -1449,7 +1449,7 @@
       {
         "name": "repeated_values",
         "seed": 17,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -1458,7 +1458,7 @@
       {
         "name": "repeated_values",
         "seed": 999,
-        "questions": 4,
+        "questions": 3,
         "internalTerms": 0,
         "trivialQuestions": 0,
         "maxPerKind": 2,
@@ -1471,15 +1471,15 @@
     "list_value",
     "return_value",
     "after_loop",
-    "loop_start",
     "branch_count",
+    "loop_start",
     "branch_choice"
   ],
   "largeTrace": {
     "steps": 100000,
     "serializedRecordBytes": 24189231,
-    "recordIncludingSerializationMs": 2262.4470660000006,
-    "quizMs": 55.46292800000083
+    "recordIncludingSerializationMs": 1027.265709,
+    "quizMs": 33.787459000000126
   },
   "samples": [
     {
@@ -1615,7 +1615,7 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 100000,
-      "durationMs": 1776.52,
+      "durationMs": 615.505,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
@@ -1628,7 +1628,7 @@
       "status": "truncated",
       "message": "Execution stopped: step limit reached.",
       "steps": 1000,
-      "durationMs": 9.553,
+      "durationMs": 3.644,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
@@ -1641,7 +1641,7 @@
       "status": "truncated",
       "message": "Execution stopped: time limit reached.",
       "steps": 909,
-      "durationMs": 64.025,
+      "durationMs": 39.398,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
@@ -1654,7 +1654,7 @@
       "status": "truncated",
       "message": "Execution stopped: call depth limit reached.",
       "steps": 67,
-      "durationMs": 1.26,
+      "durationMs": 0.746,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": {
@@ -1667,7 +1667,7 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "steps": 4,
-      "durationMs": 0.348,
+      "durationMs": 0.3,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1677,7 +1677,7 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "steps": 4,
-      "durationMs": 1.467,
+      "durationMs": 0.921,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1687,7 +1687,7 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "steps": 0,
-      "durationMs": 0.514,
+      "durationMs": 0.603,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1697,7 +1697,7 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.242,
+      "durationMs": 0.22,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1707,7 +1707,7 @@
       "status": "ok",
       "message": null,
       "steps": 3,
-      "durationMs": 0.179,
+      "durationMs": 0.194,
       "questions": 0,
       "reason": "Source text is required to describe the code.",
       "truncation": null
@@ -1717,7 +1717,7 @@
       "status": "ok",
       "message": null,
       "steps": 5,
-      "durationMs": 0.346,
+      "durationMs": 0.297,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1727,7 +1727,7 @@
       "status": "ok",
       "message": null,
       "steps": 6,
-      "durationMs": 0.445,
+      "durationMs": 0.236,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1737,7 +1737,7 @@
       "status": "ok",
       "message": null,
       "steps": 7,
-      "durationMs": 0.747,
+      "durationMs": 0.417,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1747,7 +1747,7 @@
       "status": "ok",
       "message": null,
       "steps": 4,
-      "durationMs": 0.528,
+      "durationMs": 0.344,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null
@@ -1757,7 +1757,7 @@
       "status": "runtime_error",
       "message": "Execution failed: ValueError: bad",
       "steps": 11,
-      "durationMs": 0.504,
+      "durationMs": 0.446,
       "questions": 0,
       "reason": "Only 0 questions qualify: trivial or ambiguous facts are excluded, each question needs four distinct supported choices, each type is limited to two, and correct answers cannot repeat.",
       "truncation": null

@@ -1,8 +1,8 @@
 {
   "command": "npm run test:cli",
-  "timestamp": "2026-11-22T02:12:57.049Z",
-  "passed": 7,
-  "total": 7,
+  "timestamp": "2026-12-01T03:25:12.409Z",
+  "passed": 9,
+  "total": 9,
   "legacyAnswerMatches": 14,
   "legacyAnswerTotal": 14,
   "quality": [
@@ -56,7 +56,7 @@
       "exitCode": 0,
       "status": "ok",
       "questions": 5,
-      "seconds": 2.524145792,
+      "seconds": 1.164334209,
       "passed": true
     },
     {
@@ -65,7 +65,7 @@
       "exitCode": 0,
       "status": "ok",
       "questions": 3,
-      "seconds": 2.8035928679999995,
+      "seconds": 1.0701535000000002,
       "passed": true
     },
     {
@@ -75,7 +75,7 @@
       "status": "unsupported_input",
       "message": "Interactive input is not supported.",
       "questions": 0,
-      "seconds": 2.918201083000001,
+      "seconds": 1.223974291,
       "passed": true
     },
     {
@@ -85,7 +85,7 @@
       "status": "import_error",
       "message": "Library unavailable: requests.",
       "questions": 0,
-      "seconds": 2.819189107,
+      "seconds": 1.5184628749999998,
       "passed": true
     },
     {
@@ -95,7 +95,7 @@
       "status": "syntax_error",
       "message": "Syntax error on line 1.",
       "questions": 0,
-      "seconds": 2.5962654509999994,
+      "seconds": 1.546037042,
       "passed": true
     },
     {
@@ -105,7 +105,7 @@
       "status": "error",
       "message": "Execution stopped: worker deadline reached.",
       "questions": 0,
-      "seconds": 2.971131977000001,
+      "seconds": 1.5922791659999993,
       "passed": true
     },
     {
@@ -115,7 +115,26 @@
       "status": "error",
       "message": "--args must be a JSON array.",
       "questions": 0,
-      "seconds": 0.03741198900000017,
+      "seconds": 0.0303140829999993,
+      "passed": true
+    },
+    {
+      "name": "json_stdin",
+      "command": "node cli.mjs quiz - --json",
+      "exitCode": 0,
+      "status": "ok",
+      "questions": 0,
+      "seconds": 1.4132979579999991,
+      "passed": true
+    },
+    {
+      "name": "invalid_json_stdin",
+      "command": "node cli.mjs quiz - --json",
+      "exitCode": 1,
+      "status": "error",
+      "message": "Expected a JSON object with a source string and an optional entry string.",
+      "questions": 0,
+      "seconds": 0.03569550000000163,
       "passed": true
     }
   ]

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { Worker } from 'node:worker_threads';
@@ -12,18 +13,26 @@ try {
     'hard-timeout-ms': { type: 'string', default: '8000' },
   } });
   if (positionals.length !== 2 || positionals[0] !== 'quiz') {
-    throw new Error('Usage: node cli.mjs quiz <file.py> --json [--entry f --args "[1,2]"]');
+    throw new Error('Usage: node cli.mjs quiz <file.py|-> --json [--entry f --args "[1,2]"]');
   }
-  const args = JSON.parse(values.args ?? '[]');
+  const fromStdin = positionals[1] === '-';
+  const request = fromStdin ? JSON.parse(readFileSync(0, 'utf8')) : {};
+  if (fromStdin && (typeof request?.source !== 'string' ||
+    (request.entry !== undefined && typeof request.entry !== 'string'))) {
+    throw new Error('Expected a JSON object with a source string and an optional entry string.');
+  }
+  const { args: inputArgs = [] } = request;
+  const args = values.args === undefined ? inputArgs : JSON.parse(values.args);
   if (!Array.isArray(args)) throw new Error('--args must be a JSON array.');
   const seed = Number(values.seed), hardTimeoutMs = Number(values['hard-timeout-ms']);
   if (!Number.isFinite(seed) || !Number.isFinite(hardTimeoutMs) || hardTimeoutMs < 1) {
     throw new Error('Seed and hard timeout must be valid numbers.');
   }
   const [source, recorderSource] = await Promise.all([
-    readFile(positionals[1], 'utf8'), readFile(new URL('./recorder.py', import.meta.url), 'utf8'),
+    fromStdin ? request.source : readFile(positionals[1], 'utf8'),
+    readFile(new URL('./recorder.py', import.meta.url), 'utf8'),
   ]);
-  const payload = { source, entry: values.entry, args, limits: {
+  const payload = { source, entry: values.entry ?? request.entry, args, limits: {
     maxSteps: Number(values['max-steps']), timeoutMs: Number(values['timeout-ms']),
   } };
   worker = new Worker(new URL('./node-runner.mjs', import.meta.url), {
