@@ -1,5 +1,5 @@
 {
-  "name": "trace-quiz-core",
+  "name": "python-run-quiz",
   "version": "1.0.0",
   "description": "Local Python execution traces and deterministic quizzes",
   "scripts": {

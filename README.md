@@ -1,4 +1,4 @@
-# Trace Quiz
+# Python Run Quiz
 
 Paste Python code or try the built-in sample to generate a multiple-choice quiz from an execution trace. After a missed answer, step through the trace to see how the code produced the result.
 
