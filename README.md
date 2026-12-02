@@ -6,7 +6,7 @@ It is for students who are learning to trace Python programs and instructors who
 
 ## Try it
 
-Live demo: (link added at publish time)
+Live demo: https://driedsandwich.github.io/python-run-quiz/
 
 From the repository root, serve the site with Python 3 and open `http://127.0.0.1:8000/`.
 
