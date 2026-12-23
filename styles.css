@@ -17,3 +17,6 @@
 @media(max-width:480px){.privacy{font-size:12px;max-width:none}.quiz-side .code-window,.code-window{font-size:12px;line-height:1.8}.replay-controls .button{font-size:11px}}
 
 h2,.eyebrow,.variable dt{overflow-wrap:anywhere;min-width:0}
+
+/* 4.5:1 on the code background. */
+.line-number{color:var(--muted)}
