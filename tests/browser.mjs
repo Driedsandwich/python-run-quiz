@@ -111,6 +111,15 @@ try {
   }, sample);
   assert.equal(summary.customIndexURL.questions, 5);
 
+  // The page address must not choose the runtime. Any other origin would show up in summary.network.
+  const bundledBoundary = requests.length;
+  await page.goto(`${origin}/smoke.html?indexURL=${encodeURIComponent(origin + '/not-the-runtime/')}`);
+  await page.waitForFunction(() => Boolean(window.harness));
+  const bundled = await page.evaluate(payload => window.harness.run(payload), sample);
+  assert.equal(bundled.quiz.questions.length, 5);
+  assert.ok(!requests.slice(bundledBoundary).some(r => r.url.startsWith('/not-the-runtime/')));
+  summary.addressCannotChooseRuntime = true;
+
   // Independently check all five actual browser questions using CPython.
   const cp = spawnSync('python3', ['-S', new URL('./cpython_oracle.py', import.meta.url).pathname], {
     input: JSON.stringify({ cases: [{ ...sample, questions: cold.quiz.questions }] }), encoding: 'utf8', timeout: 10000,

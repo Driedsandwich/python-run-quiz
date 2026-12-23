@@ -1,7 +1,7 @@
 import { QuizWorkerClient } from './client.mjs';
 import { gradeQuiz } from './quiz.mjs';
 
-const client = new QuizWorkerClient({ indexURL: new URLSearchParams(location.search).get('indexURL') || undefined });
+const client = new QuizWorkerClient();
 const $ = id => document.getElementById(id);
 let current;
 async function run(payload = { source: $('source').value, entry: $('entry').value || undefined, args: JSON.parse($('args').value) }) {
