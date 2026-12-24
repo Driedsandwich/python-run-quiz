@@ -62,7 +62,7 @@ function loading(value) {
   $('try-sample').disabled = value;
   $('source').readOnly = value;
   $('quiz-me').textContent = value ? 'Running Python…' : 'Quiz me →';
-  if (value) focus($('stop-running'));
+  if (value) $('stop-running').focus();
 }
 function executionError(record) {
   const detail = record.message ? ` ${record.message}` : '';
