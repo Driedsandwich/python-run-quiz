@@ -42,4 +42,4 @@ All mapped requirements above are implemented. `npm run test:ui` passes 14/14
 scenarios with 167 assertions. Keyboard-only sample flows pass at 1440×900 and
 390×844. All 60 observed product requests are local asset GETs, with no bodies;
 answer/replay navigation adds zero requests. `npm test` checks zero repeated
-answers in 160 quizzes. See [REPORT.md](REPORT.md) for counts and screenshots.
+answers in 160 quizzes. See [files/REPORT_POLISH.md](files/REPORT_POLISH.md) for recorded test results and [files/screens](files/screens) for screenshots.
