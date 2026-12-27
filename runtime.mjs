@@ -10,10 +10,12 @@ export async function createRecorder({ recorderSource, indexURL } = {}) {
     stdout: () => {}, stderr: () => {},
   });
   runtime.runPython(recorderSource);
-  const recordJSON = runtime.globals.get('record_json');
+  const pythonRecord = runtime.globals.get('record_json');
+  const recordJSON = payloadJSON => JSON.parse(pythonRecord(payloadJSON));
   return {
     pythonVersion: runtime.runPython('sys.version.split()[0]'),
-    record(payload) { return JSON.parse(recordJSON(JSON.stringify(payload))); },
-    dispose() { recordJSON.destroy(); },
+    record(payload) { return recordJSON(JSON.stringify(payload)); },
+    recordJSON,
+    dispose() { pythonRecord.destroy(); },
   };
 }

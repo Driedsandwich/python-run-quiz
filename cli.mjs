@@ -4,6 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { Worker } from 'node:worker_threads';
 
+function parseRequestJSON(text) {
+  // Preserve number tokens until Python can distinguish integers from floats.
+  return JSON.parse(text, (key, value, context) =>
+    typeof value === 'number' ? JSON.rawJSON(context.source) : value);
+}
+
 let worker, timer;
 try {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
@@ -16,13 +22,13 @@ try {
     throw new Error('Usage: node cli.mjs quiz <file.py|-> --json [--entry f --args "[1,2]"]');
   }
   const fromStdin = positionals[1] === '-';
-  const request = fromStdin ? JSON.parse(readFileSync(0, 'utf8')) : {};
+  const request = fromStdin ? parseRequestJSON(readFileSync(0, 'utf8')) : {};
   if (fromStdin && (typeof request?.source !== 'string' ||
     (request.entry !== undefined && typeof request.entry !== 'string'))) {
     throw new Error('Expected a JSON object with a source string and an optional entry string.');
   }
   const { args: inputArgs = [] } = request;
-  const args = values.args === undefined ? inputArgs : JSON.parse(values.args);
+  const args = values.args === undefined ? inputArgs : parseRequestJSON(values.args);
   if (!Array.isArray(args)) throw new Error('--args must be a JSON array.');
   const seed = Number(values.seed), hardTimeoutMs = Number(values['hard-timeout-ms']);
   if (!Number.isFinite(seed) || !Number.isFinite(hardTimeoutMs) || hardTimeoutMs < 1) {
@@ -32,9 +38,9 @@ try {
     fromStdin ? request.source : readFile(positionals[1], 'utf8'),
     readFile(new URL('./recorder.py', import.meta.url), 'utf8'),
   ]);
-  const payload = { source, entry: values.entry ?? request.entry, args, limits: {
+  const payloadJSON = JSON.stringify({ source, entry: values.entry ?? request.entry, args, limits: {
     maxSteps: Number(values['max-steps']), timeoutMs: Number(values['timeout-ms']),
-  } };
+  } });
   worker = new Worker(new URL('./node-runner.mjs', import.meta.url), {
     workerData: { recorderSource, indexURL: values['index-url'] },
   });
@@ -46,7 +52,7 @@ try {
       if (message.type === 'ready') {
         clearTimeout(timer);
         timer = setTimeout(() => reject(new Error('Execution stopped: worker deadline reached.')), hardTimeoutMs);
-        worker.postMessage({ payload, seed });
+        worker.postMessage({ payloadJSON, source, seed });
       } else if (message.type === 'result') resolve(message);
       else if (message.type === 'error') reject(new Error(message.message));
     });

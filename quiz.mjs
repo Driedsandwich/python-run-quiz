@@ -4,11 +4,23 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   const lines = source.split('\n');
   const code = line => (lines[line - 1] ?? '').trim();
   const quote = line => `\`${code(line)}\` (line ${line})`;
-  const loopText = loop => `\`${code(loop.header).replace(/:\s*(?:#.*)?$/, '')}\``;
   const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th')}`;
   const readable = v => v && !v.truncated && !['function', 'module'].includes(v.type);
   const loops = record.structure?.loops ?? [];
   const branches = record.structure?.branches ?? [];
+  const loopLabel = loop => code(loop.header).replace(/:\s*(?:#.*)?$/, '');
+  // Inline code in the browser collapses runs of spaces and tabs.
+  const visibleLoopLabel = label => label.replace(/[ \t]+/g, ' ');
+  const loopLabelCounts = new Map();
+  for (const loop of loops) {
+    const label = visibleLoopLabel(loopLabel(loop));
+    loopLabelCounts.set(label, (loopLabelCounts.get(label) ?? 0) + 1);
+  }
+  const loopText = loop => {
+    const label = loopLabel(loop);
+    const location = loopLabelCounts.get(visibleLoopLabel(label)) > 1 ? ` (line ${loop.header})` : '';
+    return `\`${label}\`${location}`;
+  };
   // Source recognition is deliberately conservative; no Python expressions are evaluated.
   const bindings = new Set(loops.flatMap(loop => {
     const match = code(loop.header).match(/^for\s+(.+?)\s+in\s/);
@@ -22,6 +34,23 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   }
   const outerLoops = loops.filter(loop => !loops.some(other => other !== loop &&
     other.header < loop.header && loop.header <= other.bodyEnd));
+  const indentation = (line = '') => {
+    let column = 0;
+    for (const char of line.match(/^[ \t\f]*/)[0]) {
+      if (char === '\f') column = 0;
+      else if (char === '\t') column += 8 - column % 8;
+      else column++;
+    }
+    return column;
+  };
+  const loopsWithElse = new Set(outerLoops.filter(loop => {
+    if (loop.hasElse !== undefined) return loop.hasElse;
+    // Older records lack the AST flag. Check the next code line's Python indentation.
+    let next = loop.bodyEnd;
+    while (next < lines.length && /^\s*(?:#|$)/.test(lines[next])) next++;
+    return /^\s*else(?=[: \t\f\\]|$)/.test(lines[next] ?? '') &&
+      indentation(lines[next]) === indentation(lines[loop.header - 1]);
+  }));
   let randomState = (Number(seed) >>> 0) || 1;
   const random = () => {
     randomState ^= randomState << 13; randomState ^= randomState >>> 17; randomState ^= randomState << 5;
@@ -61,16 +90,22 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
       call.histories.set(name, history);
     }
   }
-  const contexts = new Map(), functionOccurrences = new Map();
+  const contexts = new Map(), functionOccurrences = new Map(), definitions = new Map();
+  const displayName = step => step.function.replaceAll('.<locals>.', '.');
   for (const call of byCall.values()) {
-    const id = call.steps[0].functionId;
+    const first = call.steps[0], id = first.functionId;
     functionOccurrences.set(id, (functionOccurrences.get(id) ?? 0) + 1);
+    const name = displayName(first);
+    if (!definitions.has(name)) definitions.set(name, new Set());
+    definitions.get(name).add(id);
   }
   for (const call of byCall.values()) {
     const first = call.steps[0];
     const args = Object.entries(first.locals).filter(([name, v]) => name !== '__name__' && readable(v));
+    const name = displayName(first);
+    const location = definitions.get(name).size > 1 ? ` defined on line ${first.line}` : '';
     call.label = first.function === '<module>' ? 'this run' :
-      `\`${first.function.replaceAll('.<locals>.', '.')}\`${functionOccurrences.get(first.functionId) > 1 && args.length ?
+      `\`${name}\`${location}${functionOccurrences.get(first.functionId) > 1 && args.length ?
         ` starting with ${args.map(([n, v]) => `\`${n} = ${v.repr}\``).join(', ')}` : ''}`;
     const key = `${first.functionId}:${JSON.stringify(args)}`;
     contexts.set(key, (contexts.get(key) ?? 0) + 1);
@@ -123,7 +158,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     const afterLoopFacts = [];
     for (const loop of outerLoops) {
       if (loop.firstBodyLine === loop.header || !/^(for|while)\b.*:\s*(#.*)?$/.test(code(loop.header))) continue;
-      let entered = false, start = null, iteration = 0;
+      let entered = false, start = null, startIndex = 0, iteration = 0;
       const passes = [];
       for (let i = 0; i < own.length; i++) {
         const step = own[i];
@@ -131,12 +166,17 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         if (step.line === loop.header) {
           if (entered && start) {
             iteration++;
-            passes.push({ start, end: step, iteration });
+            const lineCounts = new Map();
+            for (let j = startIndex + 1; j < i; j++) {
+              const line = own[j].line;
+              lineCounts.set(line, (lineCounts.get(line) ?? 0) + 1);
+            }
+            passes.push({ start, end: step, iteration, lineCounts });
           }
-          entered = false; start = step;
+          entered = false; start = step; startIndex = i;
         } else if (step.line < loop.header || step.line > loop.bodyEnd) {
           // Break/return exits do not prove a completed pass.
-          if (start && !entered && passes.length && !/^else\s*:/.test(code(loop.bodyEnd + 1))) {
+          if (start && !entered && passes.length && !loopsWithElse.has(loop)) {
             const last = passes.at(-1);
             if (last.end === start) {
               for (const [name, value] of Object.entries(step.locals)) {
@@ -209,7 +249,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
       }
       for (const outcome of outcomes.slice(0, 32)) {
         const pass = completed.find(p => p.start.step < outcome.decision.step && outcome.decision.step < p.end.step);
-        if (!pass) continue;
+        if (!pass || pass.lineCounts.get(branch.header) !== 1) continue;
         add('branch_choice', `For the condition ${quote(branch.header)}, which branch ran on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)} in ${call.label}?`,
           outcome.value, { step: outcome.chosen.step, decisionStep: outcome.decision.step, branch: branch.header,
             header: pass.loop.header, iteration: pass.iteration, callId: outcome.chosen.callId, line: outcome.chosen.line },
@@ -224,7 +264,8 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         const step = trace[h.step];
         if (h.type !== 'list' || step.event !== 'line') continue;
         const pass = completed.find(p => p.start.step < step.step && step.step < p.end.step);
-        if (!pass && own.filter(s => s.line === step.line).length !== 1) continue;
+        const visits = pass ? pass.lineCounts.get(step.line) : own.filter(s => s.line === step.line).length;
+        if (visits !== 1) continue;
         add('list_value', `Before the line ${quote(step.line)}${pass ? ` on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)}` : ''} in ${call.label}, what did \`${name}\` contain?`,
           h.value, { step: step.step, name, ...(pass ? { header: pass.loop.header, iteration: pass.iteration, callId: step.callId } : {}) }, [step.step],
           nearby(call, name, step.step, h.type), 70 - Math.abs(history.indexOf(h) - history.length / 2));

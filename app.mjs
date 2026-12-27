@@ -26,6 +26,13 @@ let trail = [];
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rich = text => text.split(/(`[^`]*`)/g).map(part => part.startsWith('`') ? `<code>${escape(part.slice(1, -1))}</code>` : escape(part)).join('');
+const describeSpaces = value => {
+  const runs = [...value.matchAll(/ {2,}/g)];
+  if (!runs.length) return value;
+  // Keep descriptions outside the value so literal text cannot look like a space marker.
+  const descriptions = runs.map(run => `${run[0].length} spaces at character ${[...value.slice(0, run.index)].length + 1}`);
+  return `${value} (${descriptions.join(', ')})`;
+};
 const announce = text => { $('status').textContent = text; };
 const focus = element => element.focus({ preventScroll: true });
 const functionName = name => name === '<module>' ? 'your code' : name.replaceAll('.<locals>.', '.');
@@ -105,7 +112,7 @@ async function run(code) {
 function questionText(q) {
   const at = session.record.trace[q.target.step];
   const uniqueCall = at && new Set(session.record.trace.filter(s => s.functionId === at.functionId).map(s => s.callId)).size === 1;
-  if (uniqueCall && ['loop_start', 'loop_end'].includes(q.kind)) {
+  if (uniqueCall && session.record.structure.loops.length === 1 && ['loop_start', 'loop_end'].includes(q.kind)) {
     return `What is \`${q.target.name}\` at the ${q.kind === 'loop_start' ? 'start' : 'end'} of iteration ${q.target.iteration}?`;
   }
   return q.prompt;
@@ -130,6 +137,8 @@ function renderQuestion() {
     const label = document.createElement('label');
     label.className = 'choice';
     label.innerHTML = `<input type="radio" name="answer" value="${i}"><span class="choice-value">${escape(value)}</span><span class="choice-mark"></span>`;
+    const spokenValue = describeSpaces(value);
+    if (spokenValue !== value) label.querySelector('input').setAttribute('aria-label', spokenValue);
     $('choice-list').append(label);
   });
   $('answer-feedback').hidden = true;
@@ -181,7 +190,8 @@ function checkAnswer() {
     $('replay-empty').innerHTML = '<span aria-hidden="true">✓</span><p>Your answer matches this run.<br>Keep going to the next question.</p>';
   } else openReplay(q, grade);
   focus($('answer-feedback'));
-  announce(grade.correct ? `Correct. Your answer is ${q.answer}.` : `Incorrect. Your answer is ${q.choices[answers[q.id]]}. The correct answer is ${q.answer}. Execution replay is open.`);
+  const spokenAnswer = describeSpaces(q.answer);
+  announce(grade.correct ? `Correct. Your answer is ${spokenAnswer}.` : `Incorrect. Your answer is ${describeSpaces(q.choices[answers[q.id]])}. The correct answer is ${spokenAnswer}. Execution replay is open.`);
 }
 function valueTrail(q) {
   if (!q.target.name || !q.target.header) return [];
@@ -232,7 +242,7 @@ function renderReplay(shouldAnnounce = true) {
   $('value-trail').innerHTML = trail.length ? `<p class="trail-caption">${escape(q.target.name)} after each iteration</p><div class="trail-values">${trail.map((item, i) => `${i ? '<span class="trail-arrow" aria-hidden="true">→</span>' : ''}<span class="trail-value${item.step === step.step ? ' active' : ''}"${item.step === step.step ? ' aria-current="step"' : ''}>${escape(item.value)}</span>`).join('')}</div>` : '';
   $('previous-step').disabled = replayIndex === 0;
   $('next-step').disabled = replayIndex === replaySteps.length - 1;
-  if (shouldAnnounce) announce(`${moment}. ${locals.map(([name, value]) => `${name} equals ${value.repr}`).join('. ')}.`);
+  if (shouldAnnounce) announce(`${moment}. ${locals.map(([name, value]) => `${name} equals ${describeSpaces(value.repr)}`).join('. ')}.`);
 }
 function showResults() {
   const grade = gradeQuiz(session.quiz, answers, session.record);
