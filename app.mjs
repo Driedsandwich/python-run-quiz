@@ -112,8 +112,9 @@ async function run(code) {
 function questionText(q) {
   const at = session.record.trace[q.target.step];
   const uniqueCall = at && new Set(session.record.trace.filter(s => s.functionId === at.functionId).map(s => s.callId)).size === 1;
-  if (uniqueCall && session.record.structure.loops.length === 1 && ['loop_start', 'loop_end'].includes(q.kind)) {
-    return `What is \`${q.target.name}\` at the ${q.kind === 'loop_start' ? 'start' : 'end'} of iteration ${q.target.iteration}?`;
+  if (uniqueCall && ['loop_start', 'loop_end'].includes(q.kind)) {
+    const location = session.record.structure.loops.length > 1 ? ` of the loop on line ${q.target.header}` : '';
+    return `What is \`${q.target.name}\` at the ${q.kind === 'loop_start' ? 'start' : 'end'} of iteration ${q.target.iteration}${location}?`;
   }
   return q.prompt;
 }
@@ -138,7 +139,12 @@ function renderQuestion() {
     label.className = 'choice';
     label.innerHTML = `<input type="radio" name="answer" value="${i}"><span class="choice-value">${escape(value)}</span><span class="choice-mark"></span>`;
     const spokenValue = describeSpaces(value);
-    if (spokenValue !== value) label.querySelector('input').setAttribute('aria-label', spokenValue);
+    if (spokenValue !== value) {
+      const description = document.createElement('span');
+      description.className = 'sr-only';
+      description.textContent = spokenValue.slice(value.length);
+      label.querySelector('.choice-value').after(description);
+    }
     $('choice-list').append(label);
   });
   $('answer-feedback').hidden = true;

@@ -38,7 +38,8 @@ try {
     fromStdin ? request.source : readFile(positionals[1], 'utf8'),
     readFile(new URL('./recorder.py', import.meta.url), 'utf8'),
   ]);
-  const payloadJSON = JSON.stringify({ source, entry: values.entry ?? request.entry, args, limits: {
+  const entry = values.entry ?? request.entry;
+  const payloadJSON = JSON.stringify({ source, entry, args: entry === undefined ? undefined : args, limits: {
     maxSteps: Number(values['max-steps']), timeoutMs: Number(values['timeout-ms']),
   } });
   worker = new Worker(new URL('./node-runner.mjs', import.meta.url), {

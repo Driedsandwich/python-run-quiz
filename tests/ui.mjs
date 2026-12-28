@@ -200,6 +200,20 @@ try {
   check((await page.locator('#code-title').textContent()).includes('outer.inner'), 'Nested function uses a readable qualified name');
   check(!(await page.locator('#quiz-screen').textContent()).includes('<locals>'), 'Python internal qualification is absent from the screen');
   summary.cases.push({ name: 'readable nested function names', passed: true });
+  await press(page, '#edit-code');
+  await page.locator('#source').fill(`total = 0
+for ch in "a:#bcd":
+    total += ord(ch)
+print(total)
+for i in range(0):
+    print(i)`);
+  await press(page, '#quiz-me');
+  await page.locator('#quiz-screen').waitFor({ state: 'visible' });
+  check((await page.locator('#question-title').textContent()).includes('iteration 3 of the loop on line 2?'),
+    'Question identifies its loop without cutting a quoted header short');
+  check((await page.locator('#quiz-code [data-line="2"] .code-text').textContent()).includes('"a:#bcd"'),
+    'The complete loop header is visible next to the question');
+  summary.cases.push({ name: 'loop question with a quoted header', passed: true });
   await context.close();
   summary.network = { requests: traffic.length, localRequests: traffic.filter(r => r.url.startsWith(origin + '/')).length,
     externalRequests: traffic.filter(r => !r.url.startsWith(origin + '/')).length,

@@ -154,6 +154,26 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     if (contexts.get(call.contextKey) > 1) { rejected.ambiguousContext++; continue; }
     const changed = name => !bindings.has(name) && new Set((call.histories.get(name) ?? []).map(h => h.value)).size > 1;
     const own = call.lines;
+    const repeatedLineMatches = (pass, line, matches) => {
+      if (pass.lineCounts.get(line) === 1) return true;
+      for (let i = pass.startIndex + 1; i < pass.endIndex; i++) {
+        if (own[i].line === line && !matches(own[i])) return false;
+      }
+      return true;
+    };
+    const lastChangedSteps = new Map();
+    const unchangedThroughReturn = (name, step) => {
+      if (!lastChangedSteps.has(name)) {
+        const final = call.steps.at(-1);
+        const last = final.locals[name];
+        const different = final.returnKind === 'return' && readable(last) ? call.steps.findLast(s => {
+          const value = s.locals[name];
+          return !readable(value) || value.type !== last.type || value.repr !== last.repr;
+        }) : final;
+        lastChangedSteps.set(name, different?.step ?? -1);
+      }
+      return lastChangedSteps.get(name) < step.step;
+    };
     const completed = [];
     const afterLoopFacts = [];
     for (const loop of outerLoops) {
@@ -171,15 +191,17 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
               const line = own[j].line;
               lineCounts.set(line, (lineCounts.get(line) ?? 0) + 1);
             }
-            passes.push({ start, end: step, iteration, lineCounts });
+            passes.push({ start, end: step, startIndex, endIndex: i, iteration, lineCounts });
           }
           entered = false; start = step; startIndex = i;
         } else if (step.line < loop.header || step.line > loop.bodyEnd) {
           // Break/return exits do not prove a completed pass.
-          if (start && !entered && passes.length && !loopsWithElse.has(loop)) {
+          if (start && !entered && passes.length) {
             const last = passes.at(-1);
             if (last.end === start) {
               for (const [name, value] of Object.entries(step.locals)) {
+                // An else suite can change this value before the loop is finished.
+                if (loopsWithElse.has(loop) && !unchangedThroughReturn(name, step)) continue;
                 if (!readable(value) || !changed(name) || !passes.some(p =>
                   p.start.locals[name]?.repr !== p.end.locals[name]?.repr)) continue;
                 const fact = add('after_loop', `After the loop ${loopText(loop)} finished in ${call.label}, what was \`${name}\`?`,
@@ -247,9 +269,11 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         if (j < own.length && arms.includes(own[j].line))
           outcomes.push({ decision: own[i], chosen: own[j], value: `The line ${quote(own[j].line)}` });
       }
+      const chosenLines = new Map(outcomes.map(({ decision, chosen }) => [decision.step, chosen.line]));
       for (const outcome of outcomes.slice(0, 32)) {
         const pass = completed.find(p => p.start.step < outcome.decision.step && outcome.decision.step < p.end.step);
-        if (!pass || pass.lineCounts.get(branch.header) !== 1) continue;
+        if (!pass || !repeatedLineMatches(pass, branch.header,
+          step => chosenLines.get(step.step) === outcome.chosen.line)) continue;
         add('branch_choice', `For the condition ${quote(branch.header)}, which branch ran on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)} in ${call.label}?`,
           outcome.value, { step: outcome.chosen.step, decisionStep: outcome.decision.step, branch: branch.header,
             header: pass.loop.header, iteration: pass.iteration, callId: outcome.chosen.callId, line: outcome.chosen.line },
@@ -264,8 +288,12 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         const step = trace[h.step];
         if (h.type !== 'list' || step.event !== 'line') continue;
         const pass = completed.find(p => p.start.step < step.step && step.step < p.end.step);
-        const visits = pass ? pass.lineCounts.get(step.line) : own.filter(s => s.line === step.line).length;
-        if (visits !== 1) continue;
+        if (pass) {
+          if (!repeatedLineMatches(pass, step.line, visit => {
+            const value = visit.locals[name];
+            return readable(value) && value.type === h.type && value.repr === h.value;
+          })) continue;
+        } else if (own.filter(s => s.line === step.line).length !== 1) continue;
         add('list_value', `Before the line ${quote(step.line)}${pass ? ` on the ${ordinal(pass.iteration)} pass through the loop ${loopText(pass.loop)}` : ''} in ${call.label}, what did \`${name}\` contain?`,
           h.value, { step: step.step, name, ...(pass ? { header: pass.loop.header, iteration: pass.iteration, callId: step.callId } : {}) }, [step.step],
           nearby(call, name, step.step, h.type), 70 - Math.abs(history.indexOf(h) - history.length / 2));
