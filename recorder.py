@@ -201,7 +201,7 @@ def record(source, entry=None, args=None, limits=None):
             if isinstance(node, (ast.For, ast.While)):
                 result["structure"]["loops"].append({
                     "header": node.lineno, "firstBodyLine": node.body[0].lineno,
-                    "bodyEnd": node.body[-1].end_lineno,
+                    "bodyEnd": node.body[-1].end_lineno, "hasElse": bool(node.orelse),
                 })
             if isinstance(node, ast.If):
                 result["structure"]["branches"].append({
