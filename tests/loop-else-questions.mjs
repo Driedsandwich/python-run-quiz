@@ -41,3 +41,29 @@ print(accumulate())`;
     }
   });
 }
+
+test('a loop else suite that leaves the answer unchanged keeps the after-loop question', () => {
+  const source = `total = 0
+for i in range(4):
+    total += i + 1
+
+# Announce normal completion.
+else:
+    print("done")
+print(total)`;
+  const python = spawnSync('python3', ['-c',
+    'import json, sys; from recorder import record; print(json.dumps(record(sys.stdin.read())))'],
+    { cwd: new URL('../', import.meta.url), input: source, encoding: 'utf8' });
+  assert.equal(python.status, 0, python.stderr);
+  const recorded = JSON.parse(python.stdout);
+  assert.equal(recorded.status, 'ok');
+  assert.equal(recorded.stdout, 'done\n10\n');
+  const saved = structuredClone(recorded);
+  delete saved.structure.loops[0].hasElse;
+  for (const record of [recorded, saved]) {
+    const { questions } = generateQuiz(record, { source });
+    const question = questions.find(q => q.kind === 'after_loop' && q.target.name === 'total');
+    assert.ok(question, 'The accumulator is still 10 after the else suite');
+    assert.equal(question.choices[question.correctIndex], '10');
+  }
+});

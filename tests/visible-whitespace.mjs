@@ -69,6 +69,8 @@ print(text)`;
     for (const answer of [1, 4, 2]) {
       await page.getByRole('radio', { name: spoken(answer), exact: true }).check();
       await page.locator('#check-answer').click();
+      const gradedAnswer = answer === 1 ? 3 : answer;
+      assert.equal(await page.getByRole('radio', { name: `${spoken(gradedAnswer)} ✓ Correct`, exact: true }).count(), 1);
       if (answer === 1) {
         assert.deepEqual(await page.locator('#answer-feedback code').allInnerTexts(), [value(1), value(3)]);
         assert.ok((await page.locator('#variables dd').allInnerTexts()).includes(value(3)));

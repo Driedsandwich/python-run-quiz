@@ -27,3 +27,11 @@ test('the --args flag preserves the integers used to generate the quiz', () => {
   assert.ok(returned, 'The run provides a return value question');
   assert.equal(returned.choices[returned.correctIndex], '-9007199254740990');
 });
+
+test('top-level code runs without decoding arguments when no entry was requested', () => {
+  const integer = '7'.repeat(4301);
+  const source = 'print(123)';
+  const request = `{"source":${JSON.stringify(source)},"args":[${integer}]}`;
+  assert.equal(run(['-'], request).record.stdout, '123\n');
+  assert.equal(run(['-', '--args', `[${integer}]`], JSON.stringify({ source })).record.stdout, '123\n');
+});

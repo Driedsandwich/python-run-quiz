@@ -59,3 +59,53 @@ print(values)`;
     }));
   }
 });
+
+test('a branch question can use repeated decisions that all take the same branch', () => {
+  const source = `total = 0
+for batch in range(4):
+    for item in range(2):
+        if batch == 0:
+            total += 1
+        elif batch == 1:
+            total += 2
+        elif batch == 2:
+            total += 4
+        else:
+            total += 8
+    print(total)`;
+  const recorded = run(source);
+  assert.equal(recorded.stdout, '2\n6\n14\n30\n');
+  const { questions } = generateQuiz(recorded, { source });
+  const branches = questions.filter(q => q.kind === 'branch_choice');
+  assert.ok(branches.length > 0);
+  const expectedLines = [5, 7, 9, 11];
+  for (const q of branches) {
+    const line = expectedLines[q.target.iteration - 1];
+    const visits = recorded.trace.slice(q.replay.start, q.replay.end + 1);
+    assert.equal(visits.filter(step => step.event === 'line' && step.line === line).length, 2);
+    assert.equal(q.choices[q.correctIndex], `The line \`${source.split('\n')[line - 1].trim()}\` (line ${line})`);
+  }
+});
+
+test('a list question can use a repeated line with the same list at each visit', () => {
+  const source = `values = []
+for batch in range(4):
+    for item in range(2):
+        values = [batch]
+        print(values)
+    values = []
+print(values)`;
+  const recorded = run(source);
+  assert.equal(recorded.stdout, '[0]\n[0]\n[1]\n[1]\n[2]\n[2]\n[3]\n[3]\n[]\n');
+  const { questions } = generateQuiz(recorded, { source });
+  assert.equal(questions.length, 2);
+  for (const q of questions) {
+    const line = recorded.trace[q.target.step].line;
+    const pass = q.target.iteration;
+    assert.equal(q.kind, 'list_value');
+    assert.equal(line, 5);
+    const visits = recorded.trace.filter(step => step.event === 'line' && step.line === 5 && step.locals.batch?.repr === String(pass - 1));
+    assert.deepEqual(visits.map(step => step.locals.values.repr), [`[${pass - 1}]`, `[${pass - 1}]`]);
+    assert.equal(q.choices[q.correctIndex], `[${pass - 1}]`);
+  }
+});
