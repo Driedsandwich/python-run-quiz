@@ -5,6 +5,7 @@ This is a debugger for learner code, not a security sandbox for hostile Python.
 """
 import ast
 import builtins
+from collections import deque
 import contextlib
 import dis
 import itertools
@@ -111,20 +112,100 @@ class Output:
         pass
 
 
+def _structure(tree, source):
+    """Describe unambiguous statement lines and bindings in each Python scope."""
+    lines = source.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    statements, ambiguous = set(), set()
+    bindings: dict[int, set[str]] = {}
+    aliases: dict[tuple[int, str], set[str]] = {}
+    loops, branches = [], []
+    pending = deque([(tree, 0)])
+    while pending:
+        node, scope = pending.popleft()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            scope = node.decorator_list[0].lineno if node.decorator_list else node.lineno
+        pending.extend((child, scope) for child in ast.iter_child_nodes(node))
+        # A line callback need not mean a statement started. The same
+        # line may also run in a nested frame or inside a comprehension.
+        if isinstance(node, ast.stmt):
+            if node.lineno == node.end_lineno or (isinstance(node, ast.If)
+                    and node.test.end_lineno == node.lineno):
+                statements.add(node.lineno)
+            elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+                call = node.value
+                if node.lineno == call.lineno:
+                    parts = [call.func, *call.args, *(keyword.value for keyword in call.keywords)]
+                    # Folded literals can span lines without executing anything on the continuation.
+                    if all(part.lineno == call.lineno and
+                           (part.end_lineno == call.lineno or isinstance(part, ast.Constant))
+                           for part in parts):
+                        statements.add(call.lineno)
+                elif call.lineno == call.end_lineno and call.end_lineno != node.end_lineno:
+                    # Only the outer parentheses are on separate lines.
+                    line = lines[call.lineno - 1].encode()
+                    tail = line[call.end_col_offset:].strip()
+                    if not line[:call.col_offset].strip() and (not tail or tail.startswith(b"#")):
+                        statements.add(call.lineno)
+        if isinstance(node, (ast.GeneratorExp, ast.ListComp, ast.SetComp,
+                             ast.DictComp, ast.With, ast.AsyncWith, ast.ClassDef,
+                             ast.FunctionDef, ast.AsyncFunctionDef, ast.Yield, ast.YieldFrom)):
+            ambiguous.add(node.lineno)
+        if isinstance(node, ast.For):
+            bindings.setdefault(scope, set()).update(
+                n.id for n in ast.walk(node.target)
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store))
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Name):
+            aliases.setdefault((scope, node.value.id), set()).update(
+                target.id for target in node.targets if isinstance(target, ast.Name))
+        if isinstance(node, (ast.For, ast.While)):
+            loop: dict[str, object] = {
+                "header": node.lineno, "firstBodyLine": node.body[0].lineno,
+                "bodyEnd": node.body[-1].end_lineno, "hasElse": bool(node.orelse),
+            }
+            # AST columns are UTF-8 byte offsets. Only a colon following
+            # the entire expression can end the header, even inside quotes.
+            expr = node.iter if isinstance(node, ast.For) else node.test
+            if expr.end_lineno == node.lineno:
+                line = lines[node.lineno - 1].encode()
+                colon = line.find(b":", expr.end_col_offset)
+                if colon >= 0:
+                    loop["label"] = line[:colon].decode().strip()
+            loops.append(loop)
+        if isinstance(node, ast.If):
+            branches.append({
+                "header": node.lineno, "trueLine": node.body[0].lineno,
+                "falseLine": node.orelse[0].lineno if node.orelse else None,
+                "endLine": node.end_lineno,
+            })
+    # Only propagate direct copies in the same scope as the for target.
+    for scope, names in bindings.items():
+        todo = list(names)
+        while todo:
+            for name in aliases.get((scope, todo.pop()), ()):
+                if name not in names:
+                    names.add(name)
+                    todo.append(name)
+    return {"loops": loops, "branches": branches,
+            "bindings": {str(scope): sorted(names) for scope, names in bindings.items()},
+            "statementLines": sorted(statements - ambiguous)}
+
+
 def record(source, entry=None, args=None, limits=None):
     limits = limits or {}
     max_steps = _bounded_int(limits.get("maxSteps"), MAX_STEPS, 1, MAX_STEPS)
     timeout_ms = _bounded_int(limits.get("timeoutMs"), 3000, 1, 30_000)
     max_depth = _bounded_int(limits.get("maxDepth"), 128, 1, 200)
     max_repr = _bounded_int(limits.get("maxRepr"), 180, 32, 500)
+    events: list[dict] = []
     result = {
         "schemaVersion": 1, "status": "ok", "message": None,
-        "trace": [], "truncation": None, "structure": {"loops": [], "branches": []},
+        "trace": events, "truncation": None, "structure": {"loops": [], "branches": []},
         "stdout": "", "stderr": "", "outputTruncated": False,
     }
     started = time.perf_counter()
-    calls = {}
-    active = {}
+    calls: dict[str, int] = {}
+    active: dict[int, dict] = {}
+    suspended: dict[int, dict] = {}
     next_call_id = 0
     output, errors = Output(), Output()
 
@@ -135,7 +216,7 @@ def record(source, entry=None, args=None, limits=None):
             "time_limit": "Execution stopped: time limit reached.",
             "depth_limit": "Execution stopped: call depth limit reached.",
         }[reason]
-        result["truncation"] = {"reason": reason, "afterStep": len(result["trace"]) - 1}
+        result["truncation"] = {"reason": reason, "afterStep": len(events) - 1}
         raise TraceLimit()
 
     def trace(frame, event, arg):
@@ -147,7 +228,7 @@ def record(source, entry=None, args=None, limits=None):
             return None
         if event not in ("call", "line", "return", "exception"):
             return trace
-        if len(result["trace"]) >= max_steps:
+        if len(events) >= max_steps:
             stop("step_limit")
         if (time.perf_counter() - started) * 1000 >= timeout_ms:
             stop("time_limit")
@@ -155,14 +236,20 @@ def record(source, entry=None, args=None, limits=None):
         if event == "call":
             if len(active) >= max_depth:
                 stop("depth_limit")
-            next_call_id += 1
-            function_id = frame.f_code.co_qualname + "@" + str(frame.f_code.co_firstlineno)
-            calls[function_id] = calls.get(function_id, 0) + 1
+            # Resuming a generator produces another call event in the same
+            # frame. Keep its identity without holding the generator alive.
+            info = suspended.pop(key, None)
+            if info is None or frame.f_trace is not trace:
+                next_call_id += 1
+                function_id = frame.f_code.co_qualname + "@" + str(frame.f_code.co_firstlineno)
+                calls[function_id] = calls.get(function_id, 0) + 1
+                info = {
+                    "callId": next_call_id, "function": frame.f_code.co_qualname,
+                    "functionId": function_id, "invocation": calls[function_id],
+                }
             parent = active.get(id(frame.f_back))
             active[key] = {
-                "callId": next_call_id, "function": frame.f_code.co_qualname,
-                "functionId": function_id, "invocation": calls[function_id],
-                "depth": len(active), "parentCallId": parent["callId"] if parent else None,
+                **info, "depth": len(active), "parentCallId": parent["callId"] if parent else None,
             }
         info = active.get(key)
         if info is None:
@@ -170,7 +257,7 @@ def record(source, entry=None, args=None, limits=None):
         # Bound local count as well as each value; use strings/JSON, never references.
         names = sorted(n for n in frame.f_locals if n != "__builtins__")
         item = {
-            "step": len(result["trace"]), "line": frame.f_lineno, "event": event,
+            "step": len(events), "line": frame.f_lineno, "event": event,
             **info,
             "locals": {n: snapshot(frame.f_locals[n], max_repr) for n in names[:64]},
             "localsTruncated": len(names) > 64,
@@ -178,10 +265,18 @@ def record(source, entry=None, args=None, limits=None):
         if event == "return":
             item["returnValue"] = snapshot(arg, max_repr)
             opcode = dis.opname[frame.f_code.co_code[frame.f_lasti]] if frame.f_lasti >= 0 else ""
+            # In 3.13 the instruction pointer at a yield already points
+            # to RESUME. An exception thrown into that frame can also unwind there.
+            if (opcode == "RESUME" and frame.f_lasti >= 2
+                    and dis.opname[frame.f_code.co_code[frame.f_lasti - 2]] == "YIELD_VALUE"
+                    and events[-1]["event"] != "exception"):
+                opcode = "YIELD_VALUE"
             item["returnKind"] = "return" if opcode.startswith("RETURN_") else "yield" if opcode == "YIELD_VALUE" else "unwind"
+            if item["returnKind"] == "yield":
+                suspended[key] = info
         if event == "exception":
             item["exception"] = {"type": arg[0].__name__, "message": _exception_text(arg[1])}
-        result["trace"].append(item)
+        events.append(item)
         if event == "return":
             del active[key]
         return trace
@@ -197,18 +292,7 @@ def record(source, entry=None, args=None, limits=None):
         if args is not None and not isinstance(args, list):
             raise ValueError("Arguments must be a JSON array.")
         tree = ast.parse(source, filename=FILENAME)
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.For, ast.While)):
-                result["structure"]["loops"].append({
-                    "header": node.lineno, "firstBodyLine": node.body[0].lineno,
-                    "bodyEnd": node.body[-1].end_lineno, "hasElse": bool(node.orelse),
-                })
-            if isinstance(node, ast.If):
-                result["structure"]["branches"].append({
-                    "header": node.lineno, "trueLine": node.body[0].lineno,
-                    "falseLine": node.orelse[0].lineno if node.orelse else None,
-                    "endLine": node.end_lineno,
-                })
+        result["structure"] = _structure(tree, source)
         code = compile(tree, FILENAME, "exec")
         namespace = {"__name__": "__main__", "__builtins__": builtins.__dict__}
         builtins.input = no_input
@@ -231,7 +315,7 @@ def record(source, entry=None, args=None, limits=None):
         result.update(status="import_error", message=f"Library unavailable: {str(name)[:100]}.")
     except RecursionError:
         result.update(status="truncated", message="Execution stopped: recursion limit reached.",
-                      truncation={"reason": "recursion_limit", "afterStep": len(result["trace"]) - 1})
+                      truncation={"reason": "recursion_limit", "afterStep": len(events) - 1})
     except BaseException as exc:
         result.update(status="runtime_error", message=f"Execution failed: {type(exc).__name__}: {_exception_text(exc)}")
     finally:
@@ -239,14 +323,51 @@ def record(source, entry=None, args=None, limits=None):
         builtins.input = old_input
         result["stdout"], result["stderr"] = output.text, errors.text
         result["outputTruncated"] = output.truncated or errors.truncated
-        result["stats"] = {"steps": len(result["trace"]), "calls": next_call_id,
+        result["stats"] = {"steps": len(events), "calls": next_call_id,
                            "durationMs": round((time.perf_counter() - started) * 1000, 3)}
     return result
 
 
+def _exception_args(exc):
+    if isinstance(exc, OSError):
+        return exc.args + (exc.filename, exc.filename2, exc.strerror, exc.errno)
+    return exc.args
+
+
+def _plain_exception_args(args):
+    pending, seen = list(args), set()
+    while pending:
+        value = pending.pop()
+        kind = type(value)
+        if any(kind is plain for plain in (str, bytes, bytearray, int, float, bool, complex,
+                                             range, type(None), type(Ellipsis), type(NotImplemented))):
+            continue
+        if id(value) in seen:
+            continue
+        seen.add(id(value))
+        if kind is dict:
+            pending.extend(itertools.chain.from_iterable(value.items()))
+        elif any(kind is container for container in (list, tuple, set, frozenset)):
+            pending.extend(value)
+        elif kind is slice:
+            pending.extend((value.start, value.stop, value.step))
+        elif isinstance(value, BaseException) and getattr(builtins, kind.__name__, None) is kind:
+            pending.extend(_exception_args(value))
+        else:
+            return False
+    return True
+
+
 def _exception_text(exc):
-    # Built-in exceptions have useful messages; don't execute custom __str__.
-    if type(exc).__module__ == "builtins":
+    # Even built-in exceptions can format learner objects via str or repr.
+    kind = type(exc)
+    if kind.__module__ == "builtins":
+        args = _exception_args(exc)
+        # Built-in groups format only the message and the number of exceptions.
+        if kind in (getattr(builtins, "BaseExceptionGroup", None), getattr(builtins, "ExceptionGroup", None)):
+            args = (exc.message,)
+        if not _plain_exception_args(args):
+            return kind.__name__
         try:
             return str(exc)[:160]
         except BaseException:

@@ -58,7 +58,7 @@ try {
       else if (message.type === 'error') reject(new Error(message.message));
     });
   });
-  const output = { schemaVersion: 1, ...result, sourceLines: source.split('\n') };
+  const output = { schemaVersion: 1, ...result, sourceLines: source.split(/\r\n?|\n/) };
   delete output.type;
   if (values.json) console.log(JSON.stringify(output));
   else {

@@ -1,15 +1,20 @@
 /** Questions use source text for labels and recorded observations for every answer. */
 export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}) {
   const trace = record.trace ?? [];
-  const lines = source.split('\n');
+  const lines = source.split(/\r\n?|\n/);
   const code = line => (lines[line - 1] ?? '').trim();
   const quote = line => `\`${code(line)}\` (line ${line})`;
   const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th')}`;
   const readable = v => v && !v.truncated && !['function', 'module'].includes(v.type);
   const loops = record.structure?.loops ?? [];
   const branches = record.structure?.branches ?? [];
-  const loopLabel = loop => code(loop.header).replace(/:\s*(?:#.*)?$/, '');
-  // Inline code in the browser collapses runs of spaces and tabs.
+  const statements = record.structure?.statementLines && new Set(record.structure.statementLines);
+  // A lambda frame can revisit the line that defined it without rerunning the statement.
+  const isStatement = step => !statements || (statements.has(step.line) && !/(^|\.)<lambda>$/.test(step.function));
+  // Older recordings have no parsed label. Leave quoted text in their source intact.
+  const loopLabel = loop => loop.label ?? code(loop.header).replace(/("""|'''|"|')(?:\\.|[^\\])*?\1|:\s*(?:#.*)?$/g,
+    (part, quote) => quote ? part : '');
+  // Keep line numbers when the headers differ only in spacing.
   const visibleLoopLabel = label => label.replace(/[ \t]+/g, ' ');
   const loopLabelCounts = new Map();
   for (const loop of loops) {
@@ -21,16 +26,18 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     const location = loopLabelCounts.get(visibleLoopLabel(label)) > 1 ? ` (line ${loop.header})` : '';
     return `\`${label}\`${location}`;
   };
-  // Source recognition is deliberately conservative; no Python expressions are evaluated.
-  const bindings = new Set(loops.flatMap(loop => {
+  // Use the parser's scoped bindings when available. Older recordings
+  // have only source text for identifying simple loop targets and aliases.
+  const scopedBindings = record.structure?.bindings;
+  const legacyBindings = new Set(scopedBindings ? [] : loops.flatMap(loop => {
     const match = code(loop.header).match(/^for\s+(.+?)\s+in\s/);
     return match ? match[1].match(/[_\p{ID_Start}][_\p{ID_Continue}]*/gu) ?? [] : [];
   }));
   // Direct aliases of a loop element/counter are equally trivial.
-  const copies = lines.map(line => line.trim().match(/^([_\p{ID_Start}][_\p{ID_Continue}]*)\s*=\s*([_\p{ID_Start}][_\p{ID_Continue}]*)\s*(?:#.*)?$/u)).filter(Boolean);
+  const copies = scopedBindings ? [] : lines.map(line => line.trim().match(/^([_\p{ID_Start}][_\p{ID_Continue}]*)\s*=\s*([_\p{ID_Start}][_\p{ID_Continue}]*)\s*(?:#.*)?$/u)).filter(Boolean);
   for (let changed = true; changed;) {
     changed = false;
-    for (const [, name, value] of copies) if (bindings.has(value) && !bindings.has(name)) { bindings.add(name); changed = true; }
+    for (const [, name, value] of copies) if (legacyBindings.has(value) && !legacyBindings.has(name)) { legacyBindings.add(name); changed = true; }
   }
   const outerLoops = loops.filter(loop => !loops.some(other => other !== loop &&
     other.header < loop.header && loop.header <= other.bodyEnd));
@@ -78,8 +85,10 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
     }
     if (step.event === 'line') {
       call.lines.push(step);
-      const visits = lineVisits.get(step.line) ?? [];
-      visits.push(step.step); lineVisits.set(step.line, visits);
+      if (isStatement(step)) {
+        const visits = lineVisits.get(step.line) ?? [];
+        visits.push(step.step); lineVisits.set(step.line, visits);
+      }
     }
     for (const [name, value] of Object.entries(step.locals)) {
       if (!readable(value) || name === '__name__') continue;
@@ -95,21 +104,28 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
   for (const call of byCall.values()) {
     const first = call.steps[0], id = first.functionId;
     functionOccurrences.set(id, (functionOccurrences.get(id) ?? 0) + 1);
+    call.args = Object.entries(first.locals).filter(([name, v]) => name !== '__name__' && readable(v));
+    // Index the values a learner can see. A prompt may omit a truncated
+    // argument, so equality of the complete argument lists is insufficient.
+    call.matches = call.args.map(([name, value]) => {
+      const key = JSON.stringify([id, name, value.repr]);
+      if (!contexts.has(key)) contexts.set(key, []);
+      const matches = contexts.get(key);
+      matches.push(call);
+      return matches;
+    });
     const name = displayName(first);
     if (!definitions.has(name)) definitions.set(name, new Set());
     definitions.get(name).add(id);
   }
   for (const call of byCall.values()) {
     const first = call.steps[0];
-    const args = Object.entries(first.locals).filter(([name, v]) => name !== '__name__' && readable(v));
+    const args = call.args;
     const name = displayName(first);
     const location = definitions.get(name).size > 1 ? ` defined on line ${first.line}` : '';
     call.label = first.function === '<module>' ? 'this run' :
       `\`${name}\`${location}${functionOccurrences.get(first.functionId) > 1 && args.length ?
         ` starting with ${args.map(([n, v]) => `\`${n} = ${v.repr}\``).join(', ')}` : ''}`;
-    const key = `${first.functionId}:${JSON.stringify(args)}`;
-    contexts.set(key, (contexts.get(key) ?? 0) + 1);
-    call.contextKey = key;
   }
   const facts = [], redundant = new Set();
   const rejected = { insufficientChoices: 0, ambiguousContext: 0 };
@@ -149,9 +165,15 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
       { start: Math.max(0, visits.at(-1) - 3), end: Math.min(trace.length - 1, visits.at(-1) + 3) });
   }
   for (const call of byCall.values()) {
-    // Arguments distinguish recursive/repeated invocations without exposing internal IDs.
-    // If the same arguments recur, omit ambiguous state questions.
-    if (contexts.get(call.contextKey) > 1) { rejected.ambiguousContext++; continue; }
+    const first = call.steps[0];
+    // Start with the rarest displayed argument, then check the rest.
+    const matches = call.matches.reduce((a, b) => !a || b.length < a.length ? b : a, null);
+    const ambiguous = matches ? matches.some(other => other !== call && call.args.every(
+      ([name, value]) => other.steps[0].locals[name]?.repr === value.repr)) :
+      functionOccurrences.get(first.functionId) > 1;
+    if (ambiguous) { rejected.ambiguousContext++; continue; }
+    const scope = first.function === '<module>' ? 0 : first.line;
+    const bindings = scopedBindings ? new Set(scopedBindings[scope] ?? []) : legacyBindings;
     const changed = name => !bindings.has(name) && new Set((call.histories.get(name) ?? []).map(h => h.value)).size > 1;
     const own = call.lines;
     const repeatedLineMatches = (pass, line, matches) => {
@@ -182,7 +204,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
       const passes = [];
       for (let i = 0; i < own.length; i++) {
         const step = own[i];
-        if (step.line === loop.firstBodyLine && start) entered = true;
+        if (step.line >= loop.firstBodyLine && step.line <= loop.bodyEnd && start) entered = true;
         if (step.line === loop.header) {
           if (entered && start) {
             iteration++;
@@ -231,7 +253,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
         // Lower-priority replacement facts: actual body entry, after loop bindings.
         // Use only when distinct answers would otherwise reduce the original quiz.
         for (const pass of eligible.slice(0, 32)) {
-          const entry = own.find(s => s.step > pass.start.step && s.step < pass.end.step && s.line === loop.firstBodyLine);
+          const entry = own[pass.startIndex + 1];
           const value = entry?.locals[name];
           if (!readable(value)) continue;
           const before = facts.length;
@@ -286,7 +308,7 @@ export function generateQuiz(record, { seed = 197, count = 5, source = '' } = {}
       if (!changed(name) || !history.some(h => h.type === 'list')) continue;
       for (const h of history.slice(1, 33)) {
         const step = trace[h.step];
-        if (h.type !== 'list' || step.event !== 'line') continue;
+        if (h.type !== 'list' || step.event !== 'line' || !isStatement(step)) continue;
         const pass = completed.find(p => p.start.step < step.step && step.step < p.end.step);
         if (pass) {
           if (!repeatedLineMatches(pass, step.line, visit => {

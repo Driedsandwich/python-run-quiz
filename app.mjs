@@ -25,7 +25,10 @@ let replaySteps = [];
 let trail = [];
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const rich = text => text.split(/(`[^`]*`)/g).map(part => part.startsWith('`') ? `<code>${escape(part.slice(1, -1))}</code>` : escape(part)).join('');
+// Backticks inside a quoted Python string are part of the value.
+// A displayed source line can also end before the Python string closes.
+const rich = text => text.split(/(`(?:[^'"`#]|'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|#[^`]*)*`|`[^`]*`)/g)
+  .map((part, i) => i % 2 ? `<code>${escape(part.slice(1, -1))}</code>` : escape(part)).join('');
 const describeSpaces = value => {
   const runs = [...value.matchAll(/ {2,}/g)];
   if (!runs.length) return value;
@@ -207,7 +210,7 @@ function valueTrail(q) {
   let entered = false;
   const moments = [];
   for (const step of own) {
-    if (step.line === loop.firstBodyLine) entered = true;
+    if (step.line >= loop.firstBodyLine && step.line <= loop.bodyEnd) entered = true;
     else if (step.line === loop.header) {
       if (entered && step.locals[q.target.name]) moments.push({ step: step.step, value: step.locals[q.target.name].repr });
       entered = false;
@@ -233,7 +236,13 @@ function renderReplay(shouldAnnounce = true) {
   const q = session.quiz.questions[current];
   const step = replaySteps[replayIndex];
   if (!step) return;
-  const moment = step.event === 'line' ? `Before line ${step.line} runs` : step.event === 'return' ? `Returning from line ${step.line}` : step.event === 'call' ? `Entering ${functionName(step.function)}` : `An error on line ${step.line}`;
+  const resumed = step.event === 'call' && session.record.trace.find(s => s.callId === step.callId) !== step;
+  const moment = step.event === 'line' ? `Before line ${step.line} runs` :
+    step.event === 'call' ? `${resumed ? 'Resuming' : 'Entering'} ${functionName(step.function)}` :
+    step.event === 'exception' ? `An error on line ${step.line}` :
+    step.returnKind === 'yield' ? `Yielding on line ${step.line}` :
+    step.returnKind === 'unwind' ? `Leaving line ${step.line} due to an exception` :
+    `Returning from line ${step.line}`;
   $('replay-moment').textContent = `${moment}. These are the values at this moment.`;
   $('replay-position').textContent = `${replayIndex + 1} / ${replaySteps.length}`;
   $('replay-panel').dataset.step = step.step;
@@ -243,7 +252,10 @@ function renderReplay(shouldAnnounce = true) {
   // Compact scalars first; containers retain their exact recorded representations.
   locals.sort((a, b) => Number(a[1].repr.length > 10) - Number(b[1].repr.length > 10));
   $('variables').innerHTML = locals.map(([name, value]) => `<div class="variable${value.repr.length > 10 ? ' long' : ''}"><dt>${escape(name)}</dt><dd>${escape(value.repr)}${value.truncated ? '…' : ''}</dd></div>`).join('') || '<div class="variable long"><dt>Variables</dt><dd>No values yet.</dd></div>';
-  if (step.event === 'return' && step.returnValue) $('variables').insertAdjacentHTML('beforeend', `<div class="variable"><dt>returned</dt><dd>${escape(step.returnValue.repr)}</dd></div>`);
+  if (step.event === 'return' && step.returnKind !== 'unwind' && step.returnValue) {
+    const label = step.returnKind === 'yield' ? 'yielded' : 'returned';
+    $('variables').insertAdjacentHTML('beforeend', `<div class="variable"><dt>${label}</dt><dd>${escape(step.returnValue.repr)}</dd></div>`);
+  }
   $('value-trail').hidden = !trail.length;
   $('value-trail').innerHTML = trail.length ? `<p class="trail-caption">${escape(q.target.name)} after each iteration</p><div class="trail-values">${trail.map((item, i) => `${i ? '<span class="trail-arrow" aria-hidden="true">→</span>' : ''}<span class="trail-value${item.step === step.step ? ' active' : ''}"${item.step === step.step ? ' aria-current="step"' : ''}>${escape(item.value)}</span>`).join('')}</div>` : '';
   $('previous-step').disabled = replayIndex === 0;
