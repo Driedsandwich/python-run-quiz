@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Local Python execution traces and deterministic quizzes",
   "scripts": {
-    "test": "node tests/legacy-core.mjs && node tests/core.mjs && node --test tests/nested-pass-questions.mjs tests/loop-else-questions.mjs tests/question-locations.mjs",
+    "test": "node tests/legacy-core.mjs && node tests/core.mjs && node --test tests/nested-pass-questions.mjs tests/loop-else-questions.mjs tests/question-locations.mjs tests/statement-questions.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:static": "node tests/static.mjs",
     "serve": "node server.mjs",
     "test:cli": "node tests/cli.mjs && node --test tests/cli-exact-arguments.mjs",
-    "test:ui": "node tests/ui.mjs && node --test tests/visible-whitespace.mjs"
+    "test:ui": "node tests/ui.mjs && node --test tests/visible-whitespace.mjs && node --test tests/prompt-display.mjs"
   },
   "keywords": [],
   "author": "",

@@ -17,7 +17,30 @@ text = '初'
 for i in range(len(items)):
     text = items[i]
 print(text)`;
-  const sources = [source, collision];
+  const calls = `def f(v):
+    x = 0
+    for i in range(4):
+        x += len(v)
+    return x
+f("a b")
+f("a  b")`;
+  const ticks = calls.replace('a  b', 'a`b').replace('a b', 'ab');
+  const generator = `def count():
+    x = 0
+    for i in range(5):
+        x += 1
+        yield x
+print(list(count()))`;
+  const failing = `def fail():
+    raise ValueError()
+x = 0
+for i in range(5):
+    try:
+        fail()
+    except ValueError:
+        x += 1
+print(x)`;
+  const sources = [source, collision, calls, ticks, generator, failing];
   const python = spawnSync('python3', ['-c',
     'import json, sys; from recorder import record; print(json.dumps([record(s) for s in json.load(sys.stdin)]))'],
     { cwd: new URL('../', import.meta.url), input: JSON.stringify(sources), encoding: 'utf8' });
@@ -88,6 +111,40 @@ print(text)`;
     await page.locator('#quiz-screen').waitFor({ state: 'visible' });
     assert.equal(await page.getByRole('radio', { name: "'雪 [2 spaces] 灯'", exact: true }).count(), 1);
     assert.equal(await page.getByRole('radio', { name: "'雪 灯' (2 spaces at character 3)", exact: true }).count(), 1);
+
+    async function openQuiz(button, code) {
+      await page.locator(button).click();
+      await page.locator('#source').fill(code);
+      await page.locator('#quiz-me').click();
+      await page.locator('#quiz-screen').waitFor({ state: 'visible' });
+      return runs[code].quiz.questions;
+    }
+    for (const code of [calls, ticks]) {
+      const questions = await openQuiz(code === calls ? '#edit-code' : '#different-code', code);
+      const prompts = questions.map(q => q.prompt.replaceAll(/(?<!a)`/g, ''));
+      assert.ok(prompts.some(text => text.includes(code === calls ? "'a  b'" : "'a`b'")));
+      for (const prompt of prompts) {
+        assert.equal(await page.locator('#question-title').innerText(), prompt);
+        await page.getByRole('radio').first().check();
+        await page.locator('#check-answer').click();
+        await page.locator('#next-question').click();
+      }
+      assert.deepEqual(await page.locator('.review-question').allInnerTexts(), prompts.map((p, i) => `${i + 1}. ${p}`));
+    }
+
+    for (const [code, kind] of [[generator, 'yield'], [failing, 'unwind']]) {
+      const [q] = await openQuiz(kind === 'yield' ? '#different-code' : '#edit-code', code);
+      await page.getByRole('radio').nth((q.correctIndex + 1) % 4).check();
+      await page.locator('#check-answer').click();
+      assert.deepEqual(await page.locator('.trail-value').allTextContents(), ['1', '2', '3', '4', '5']);
+      const event = runs[code].record.trace.slice(0, q.target.step).findLast(s => s.returnKind === kind);
+      assert.ok(event);
+      for (let i = q.target.step; i > event.step; i--) await page.locator('#previous-step').click();
+      const names = await page.locator('#variables dt').allInnerTexts();
+      assert.match(await page.locator('#replay-moment').innerText(), kind === 'yield' ? /Yielding/ : /exception/);
+      assert.equal(names.includes('yielded'), kind === 'yield');
+      assert.ok(!names.includes('returned'));
+    }
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(() => resolve(undefined)));
